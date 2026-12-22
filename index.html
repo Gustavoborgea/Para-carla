@@ -18,6 +18,8 @@ body{
   overflow-x:hidden;
 }
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:12;display:none}
+#fireworks.active{display:block}
 .star{
   position:absolute;width:3px;height:3px;border-radius:50%;
   background:#fff6d5;box-shadow:0 0 9px 2px #fff5c2;
@@ -30,13 +32,23 @@ body{
 }
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 
-main{position:relative;z-index:1;width:min(100% - 28px,680px);margin:auto;padding:38px 0 76px;text-align:center}
+main{position:relative;z-index:2;width:min(100% - 28px,680px);margin:auto;padding:38px 0 80px;text-align:center}
+
+/* Primeira dobra: só a carta, bem espaçada */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px 0 48px;
+}
 .kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e2d3a6}
 h1{font-size:clamp(36px,9vw,58px);font-weight:normal;color:#fff0c8;margin:12px 0 7px;text-shadow:0 0 24px #ffe6a455}
 .sub{font:13px Arial,sans-serif;letter-spacing:1px;color:#cbd5ee}
 
 .intro{
-  margin:32px auto 0;max-width:540px;padding:30px 24px 26px;
+  margin:34px auto 0;width:100%;max-width:540px;padding:32px 26px 28px;
   border:1px solid #d8c58b88;border-radius:8px;
   background:linear-gradient(145deg,#fff9ec,#f0e1c4);color:var(--ink);
   box-shadow:0 18px 55px #0008;position:relative;animation:float 4s ease-in-out infinite;
@@ -53,21 +65,33 @@ h1{font-size:clamp(36px,9vw,58px);font-weight:normal;color:#fff0c8;margin:12px 0
 
 button{
   font:bold 12px Arial,sans-serif;letter-spacing:1.3px;border:1px solid #f4dda0;
-  border-radius:30px;padding:15px 22px;background:linear-gradient(135deg,#ffefc6,#d8b96f);
+  border-radius:30px;padding:15px 24px;background:linear-gradient(135deg,#ffefc6,#d8b96f);
   color:#152348;cursor:pointer;box-shadow:0 8px 24px #0005;
   transition:transform .25s,box-shadow .25s;
 }
 button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
-.continue{margin-top:25px;animation:pulse 2s infinite}
+.continue{margin-top:34px;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px #ffe6a01b,0 8px 24px #0005}}
-.down{display:block;margin:30px auto 0;color:#e8d9a9;font:12px Arial,sans-serif;letter-spacing:2px;animation:bob 1.5s infinite}
-@keyframes bob{50%{transform:translateY(7px)}}
 
-#christmas{padding-top:70px;min-height:100vh;scroll-margin-top:15px}
+/* Seções ocultas até o momento certo */
+.reveal-section{
+  display:none;
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal-section.unlocked{
+  display:block;
+}
+.reveal-section.visible{
+  opacity:1;
+  transform:none;
+}
+
+#christmas{padding-top:64px;min-height:100vh;scroll-margin-top:16px}
 .section-title{font-size:clamp(28px,7vw,42px);font-weight:normal;color:#ffedc1;margin:0 0 8px}
 .section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
-/* Cena da árvore estilo vídeo + neve na base */
 .tree-stage{
   position:relative;
   width:min(100%,520px);
@@ -82,8 +106,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
   content:"";
   position:absolute;left:-10%;right:-10%;bottom:-38px;height:96px;
   background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
-  border-radius:50%;
-  z-index:1;
+  border-radius:50%;z-index:1;
 }
 .tree-svg{
   position:relative;z-index:2;
@@ -99,38 +122,84 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
   to{transform:scale(1.08);filter:drop-shadow(0 0 22px #ffd859)}
 }
 .bulb{animation:bulbBlink 1.5s ease-in-out infinite alternate}
-.bulb.b2{animation-delay:.35s}
-.bulb.b3{animation-delay:.7s}
-.bulb.b4{animation-delay:1.05s}
-@keyframes bulbBlink{
-  from{opacity:.35;transform:scale(.82)}
-  to{opacity:1;transform:scale(1.22)}
-}
+.bulb.b2{animation-delay:.35s}.bulb.b3{animation-delay:.7s}.bulb.b4{animation-delay:1.05s}
+@keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.22)}}
 
-/* Presentes grandes na base da árvore */
-.gifts-title{margin:26px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
+.gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
 .gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
 .gifts{
   position:relative;z-index:3;
   display:flex;justify-content:center;align-items:flex-end;
-  gap:16px;flex-wrap:wrap;
-  margin-top:-46px;
+  gap:16px;flex-wrap:wrap;margin-top:-46px;
 }
 .gift-btn{
-  border:0;background:none;padding:0;box-shadow:none;cursor:pointer;
+  position:relative;border:0;background:none;padding:0;box-shadow:none;cursor:pointer;
   animation:giftFloat 3s ease-in-out infinite;
   filter:drop-shadow(0 14px 16px rgba(6,15,35,.48));
-  transition:transform .28s ease;
+  transition:transform .28s ease,opacity .3s ease;
 }
-.gift-btn:nth-child(2){animation-delay:.45s}
-.gift-btn:nth-child(3){animation-delay:.9s}
+.gift-btn:nth-child(2){animation-delay:.45s}.gift-btn:nth-child(3){animation-delay:.9s}
 .gift-btn:hover{box-shadow:none;transform:translateY(-12px) scale(1.06)}
+.gift-btn.opened::after{
+  content:"✓";
+  position:absolute;top:2px;right:8px;
+  width:28px;height:28px;border-radius:50%;
+  background:#228b5b;color:#fff;font:bold 15px/28px Arial,sans-serif;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
 .gift-btn svg{display:block;width:clamp(112px,29vw,156px);height:auto}
 @keyframes giftFloat{50%{transform:translateY(-7px)}}
 
+.finish-wrap{margin-top:34px;display:none}
+.finish-wrap.show{display:block;animation:fade .5s ease}
+
+/* Seção Final: Feliz Natal + Fogos + Cronômetro */
+#finale{
+  position:relative;z-index:13;
+  padding:84px 18px 64px;
+  margin-top:36px;
+  border-radius:20px;
+  background:radial-gradient(circle at 50% 25%,rgba(255,228,150,.18),rgba(7,17,38,.92) 72%);
+  border:1px solid rgba(255,231,163,.35);
+  box-shadow:0 24px 70px rgba(0,0,0,.65);
+  scroll-margin-top:20px;
+}
+.finale-title{
+  font-size:clamp(42px,11vw,76px);
+  font-weight:normal;
+  color:#fff2c2;
+  margin:0 0 10px;
+  text-shadow:0 0 28px rgba(255,220,120,.7),0 0 60px rgba(255,110,130,.35);
+  animation:finalePop .9s ease both;
+}
+@keyframes finalePop{
+  from{opacity:0;transform:scale(.82)}
+  to{opacity:1;transform:scale(1)}
+}
+.finale-sub{
+  font-size:17px;line-height:1.7;color:#e7eefc;max-width:480px;margin:0 auto 28px;
+}
+.timer-box{
+  display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+  padding:18px 32px;border-radius:16px;
+  background:rgba(12,26,56,.85);
+  border:1px solid rgba(255,231,163,.45);
+  box-shadow:0 12px 35px rgba(0,0,0,.45);
+}
+.timer-label{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e2d3a6}
+.timer-value{
+  font-family:'Courier New',monospace;
+  font-size:clamp(38px,10vw,64px);
+  font-weight:bold;
+  color:#ffe7a3;
+  letter-spacing:4px;
+  text-shadow:0 0 20px rgba(255,231,163,.5);
+}
+.replay-btn{margin-top:28px}
+
 .footer{margin-top:52px;color:#aab6d6;font:10px Arial,sans-serif;letter-spacing:2px}
 
-/* Modal & Envelope estilo vídeo */
+/* Modal & Envelope */
 .modal{
   position:fixed;inset:0;z-index:20;background:#030817e3;
   display:none;place-items:center;padding:20px;backdrop-filter:blur(7px);
@@ -190,31 +259,34 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
 .letter-card h3{text-align:center;font-weight:normal;color:#8d6943;font-size:24px;margin:4px 0 15px}
 .letter-card p{font-size:15px;margin:0 0 12px}
 .close{margin-top:18px}
-@media(min-width:600px){main{padding-top:50px}.intro{padding:36px 42px}}
+@media(min-width:600px){.intro{padding:36px 42px}}
 </style>
 </head>
 <body>
 <div id="sky"></div>
-<main>
-  <div class="kicker">Uma surpresa feita com carinho</div>
-  <h1>Para Carla 💙</h1>
-  <div class="sub">Preparei um cantinho especial só para você</div>
+<canvas id="fireworks"></canvas>
 
-  <section class="intro">
-    <h2>Uma coisa que quero te dizer...</h2>
-    <p>Carla, você é uma pessoa muito especial para mim. Sua presença faz diferença nos meus dias, e eu sou feliz por ter você fazendo parte da minha história.</p>
-    <p>Preparei essa surpresa com carinho, pensando em você. Espero que, ao abrir cada presente, sinta um pouquinho de todo o amor e cuidado que coloquei aqui.</p>
-    <p class="signature">Com carinho, Gustavo 💙</p>
+<main>
+  <!-- Apenas a carta na tela inicial -->
+  <section class="hero">
+    <div class="kicker">Uma surpresa feita com carinho</div>
+    <h1>Para Carla 💙</h1>
+    <div class="sub">Preparei um cantinho especial só para você</div>
+
+    <article class="intro">
+      <h2>Uma coisa que quero te dizer...</h2>
+      <p>Carla, você é uma pessoa muito especial para mim. Sua presença faz diferença nos meus dias, e eu sou feliz por ter você fazendo parte da minha história.</p>
+      <p>Preparei essa surpresa com carinho, pensando em você. Espero que, ao abrir cada presente, sinta um pouquinho de todo o amor e cuidado que coloquei aqui.</p>
+      <p class="signature">Com carinho, Gustavo 💙</p>
+    </article>
+
+    <button class="continue" onclick="goToTree()">VER A SURPRESA DE NATAL ↓</button>
   </section>
 
-  <button class="continue" onclick="document.getElementById('christmas').scrollIntoView({behavior:'smooth'})">
-    VER A SURPRESA DE NATAL ↓
-  </button>
-  <span class="down">ROLE A PÁGINA PARA CONTINUAR</span>
-
-  <section id="christmas">
+  <!-- Árvore + Presentes (só aparece após clicar) -->
+  <section id="christmas" class="reveal-section">
     <h2 class="section-title">Um Natal especial para você</h2>
-    <p class="section-sub">A árvore está cheia de surpresas. Escolha um presente! ✨</p>
+    <p class="section-sub">Abra os 3 presentes para liberar o final especial! ✨</p>
 
     <div class="tree-stage">
       <svg class="tree-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada">
@@ -243,40 +315,26 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
             <stop offset="100%" stop-color="#3b2314"/>
           </linearGradient>
         </defs>
-
-        <!-- Pinheiros ao fundo -->
         <g fill="#6d899d" opacity=".45">
           <polygon points="75,330 40,420 110,420"/>
           <polygon points="120,350 92,425 148,425"/>
           <polygon points="440,330 405,420 475,420"/>
           <polygon points="395,350 368,425 422,425"/>
         </g>
-
-        <!-- Halo da estrela -->
         <circle cx="260" cy="64" r="62" fill="url(#halo)"/>
-
-        <!-- Tronco -->
         <rect x="234" y="425" width="52" height="68" rx="5" fill="url(#bark)"/>
-
-        <!-- Camadas densas da árvore -->
         <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
         <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
         <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
         <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
         <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#549650"/>
-
-        <!-- Guirlandas -->
         <path d="M192 164 Q260 190 328 162" fill="none" stroke="#f7e29a" stroke-width="2.6" opacity=".7"/>
         <path d="M154 234 Q260 268 366 232" fill="none" stroke="#f7e29a" stroke-width="2.8" opacity=".7"/>
         <path d="M122 306 Q260 346 398 304" fill="none" stroke="#f7e29a" stroke-width="3" opacity=".7"/>
         <path d="M92 380 Q260 426 428 378" fill="none" stroke="#f7e29a" stroke-width="3.2" opacity=".7"/>
-
-        <!-- Estrela dourada -->
         <g class="star-pulse">
           <polygon points="260,18 273,48 306,50 280,71 289,104 260,86 231,104 240,71 214,50 247,48" fill="url(#goldStar)" stroke="#fff7cf" stroke-width="2"/>
         </g>
-
-        <!-- Bolas coloridas -->
         <g>
           <circle cx="225" cy="154" r="11" fill="#b8252a"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".65"/>
           <circle cx="294" cy="156" r="10.5" fill="#e8be59"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".7"/>
@@ -293,37 +351,25 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
           <circle cx="342" cy="376" r="14.5" fill="#b8252a"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".6"/>
           <circle cx="398" cy="384" r="13.5" fill="#4f7fa8"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".6"/>
         </g>
-
-        <!-- Luzinhas piscando -->
         <g fill="#fff2b2">
-          <circle class="bulb" cx="245" cy="134" r="4.5"/>
-          <circle class="bulb b2" cx="278" cy="142" r="4"/>
-          <circle class="bulb b3" cx="208" cy="176" r="5"/>
-          <circle class="bulb b4" cx="314" cy="174" r="4.8"/>
-          <circle class="bulb b2" cx="174" cy="248" r="5.2"/>
-          <circle class="bulb" cx="236" cy="256" r="4.8"/>
-          <circle class="bulb b3" cx="294" cy="252" r="5"/>
-          <circle class="bulb b4" cx="352" cy="246" r="4.6"/>
-          <circle class="bulb" cx="144" cy="326" r="5.2"/>
-          <circle class="bulb b3" cx="210" cy="336" r="5"/>
-          <circle class="bulb b2" cx="272" cy="342" r="5.4"/>
-          <circle class="bulb b4" cx="332" cy="334" r="5"/>
-          <circle class="bulb" cx="384" cy="324" r="4.8"/>
-          <circle class="bulb b2" cx="112" cy="402" r="5.4"/>
-          <circle class="bulb b4" cx="182" cy="410" r="5.2"/>
-          <circle class="bulb b3" cx="250" cy="418" r="5.6"/>
-          <circle class="bulb" cx="318" cy="412" r="5.2"/>
-          <circle class="bulb b2" cx="388" cy="404" r="5.2"/>
+          <circle class="bulb" cx="245" cy="134" r="4.5"/><circle class="bulb b2" cx="278" cy="142" r="4"/>
+          <circle class="bulb b3" cx="208" cy="176" r="5"/><circle class="bulb b4" cx="314" cy="174" r="4.8"/>
+          <circle class="bulb b2" cx="174" cy="248" r="5.2"/><circle class="bulb" cx="236" cy="256" r="4.8"/>
+          <circle class="bulb b3" cx="294" cy="252" r="5"/><circle class="bulb b4" cx="352" cy="246" r="4.6"/>
+          <circle class="bulb" cx="144" cy="326" r="5.2"/><circle class="bulb b3" cx="210" cy="336" r="5"/>
+          <circle class="bulb b2" cx="272" cy="342" r="5.4"/><circle class="bulb b4" cx="332" cy="334" r="5"/>
+          <circle class="bulb" cx="384" cy="324" r="4.8"/><circle class="bulb b2" cx="112" cy="402" r="5.4"/>
+          <circle class="bulb b4" cx="182" cy="410" r="5.2"/><circle class="bulb b3" cx="250" cy="418" r="5.6"/>
+          <circle class="bulb" cx="318" cy="412" r="5.2"/><circle class="bulb b2" cx="388" cy="404" r="5.2"/>
         </g>
       </svg>
     </div>
 
     <h3 class="gifts-title">Seus presentinhos</h3>
-    <p class="gifts-hint">Toque em cada um para abrir uma surpresa 💌</p>
+    <p class="gifts-hint" id="giftsProgress">0 de 3 cartinhas abertas 💌</p>
 
     <div class="gifts">
-      <!-- Presente 1 grande: Vermelho -->
-      <button class="gift-btn" aria-label="Abrir presente um" onclick="openGift(0)">
+      <button class="gift-btn" id="giftBtn0" aria-label="Abrir presente um" onclick="openGift(0)">
         <svg viewBox="0 0 150 140" xmlns="http://www.w3.org/2000/svg">
           <rect x="16" y="46" width="118" height="84" rx="6" fill="#a82429"/>
           <rect x="10" y="32" width="130" height="22" rx="4" fill="#c7353b"/>
@@ -334,8 +380,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
         </svg>
       </button>
 
-      <!-- Presente 2 grande: Azul-acinzentado -->
-      <button class="gift-btn" aria-label="Abrir presente dois" onclick="openGift(1)">
+      <button class="gift-btn" id="giftBtn1" aria-label="Abrir presente dois" onclick="openGift(1)">
         <svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg">
           <rect x="14" y="48" width="132" height="92" rx="6" fill="#6b84a3"/>
           <rect x="8" y="32" width="144" height="24" rx="4" fill="#819bbb"/>
@@ -346,8 +391,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
         </svg>
       </button>
 
-      <!-- Presente 3 grande: Rosa -->
-      <button class="gift-btn" aria-label="Abrir presente três" onclick="openGift(2)">
+      <button class="gift-btn" id="giftBtn2" aria-label="Abrir presente três" onclick="openGift(2)">
         <svg viewBox="0 0 146 134" xmlns="http://www.w3.org/2000/svg">
           <rect x="18" y="44" width="110" height="80" rx="6" fill="#e6b2b9"/>
           <rect x="12" y="30" width="122" height="20" rx="4" fill="#f2cbd0"/>
@@ -357,6 +401,23 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
           <circle cx="73" cy="30" r="6.5" fill="#c7353b"/>
         </svg>
       </button>
+    </div>
+
+    <div class="finish-wrap" id="finishWrap">
+      <button onclick="showFinale()">VER O FINAL DE NATAL ✨</button>
+    </div>
+  </section>
+
+  <!-- Final: Feliz Natal + Fogos + Cronômetro 00:00 -->
+  <section id="finale" class="reveal-section">
+    <h2 class="finale-title">Feliz Natal! 🎄💙</h2>
+    <p class="finale-sub">Que este seja apenas o primeiro de muitos Natais ao seu lado, Carla.</p>
+    <div class="timer-box">
+      <span class="timer-label">Tempo celebrando</span>
+      <div class="timer-value" id="timer">00:00</div>
+    </div>
+    <div>
+      <button class="replay-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">VOLTAR AO INÍCIO ↑</button>
     </div>
   </section>
 
@@ -386,16 +447,139 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
 const sky=document.getElementById('sky');
 for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(1.2+Math.random()*3)+'s');sky.appendChild(s)}
 for(let i=0;i<28;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.opacity=.25+Math.random()*.65;s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(s)}
+
 const gifts=[
  {title:'Nosso primeiro Natal 💙',text:'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'},
  {title:'Sou grato por você ✨',text:'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'},
  {title:'Tudo que ainda vamos viver 🎄',text:'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'}
 ];
-function openGift(n){document.getElementById('modal').classList.add('show');document.getElementById('envelope').classList.remove('open');document.getElementById('giftLetter').classList.remove('show');document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope para abrir 💌';document.getElementById('giftTitle').textContent=gifts[n].title;document.getElementById('giftText').textContent=gifts[n].text;document.body.style.overflow='hidden'}
-function openEnvelope(){document.getElementById('envelope').classList.add('open');document.getElementById('caption').textContent='Uma cartinha especial para você...';setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550)}
-function closeGift(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+
+const openedGifts=new Set();
+let currentGift=0;
+let timerInterval=null;
+let secondsElapsed=0;
+let fireworksRunning=false;
+
+function goToTree(){
+  const sec=document.getElementById('christmas');
+  sec.classList.add('unlocked');
+  requestAnimationFrame(()=>sec.classList.add('visible'));
+  sec.scrollIntoView({behavior:'smooth'});
+}
+
+function openGift(n){
+  currentGift=n;
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('envelope').classList.remove('open');
+  document.getElementById('giftLetter').classList.remove('show');
+  document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope para abrir 💌';
+  document.getElementById('giftTitle').textContent=gifts[n].title;
+  document.getElementById('giftText').textContent=gifts[n].text;
+  document.body.style.overflow='hidden';
+}
+
+function openEnvelope(){
+  document.getElementById('envelope').classList.add('open');
+  document.getElementById('caption').textContent='Uma cartinha especial para você...';
+  setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550);
+
+  if(!openedGifts.has(currentGift)){
+    openedGifts.add(currentGift);
+    document.getElementById('giftBtn'+currentGift).classList.add('opened');
+    document.getElementById('giftsProgress').textContent=`${openedGifts.size} de 3 cartinhas abertas 💌`;
+    if(openedGifts.size===3){
+      document.getElementById('finishWrap').classList.add('show');
+    }
+  }
+}
+
+function closeGift(){
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow='';
+  if(openedGifts.size===3){
+    setTimeout(()=>showFinale(),260);
+  }
+}
+
 function backdropClose(e){if(e.target.id==='modal')closeGift()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
+
+function showFinale(){
+  const fin=document.getElementById('finale');
+  fin.classList.add('unlocked');
+  requestAnimationFrame(()=>fin.classList.add('visible'));
+  fin.scrollIntoView({behavior:'smooth'});
+  startTimer();
+  startFireworks();
+}
+
+function startTimer(){
+  if(timerInterval) return;
+  secondsElapsed=0;
+  document.getElementById('timer').textContent='00:00';
+  timerInterval=setInterval(()=>{
+    secondsElapsed++;
+    const mins=String(Math.floor(secondsElapsed/60)).padStart(2,'0');
+    const secs=String(secondsElapsed%60).padStart(2,'0');
+    document.getElementById('timer').textContent=`${mins}:${secs}`;
+  },1000);
+}
+
+/* Fogos de artifício em Canvas */
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+
+function resizeCanvas(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+function spawnBurst(){
+  const colors=['#ffe7a3','#ff6b81','#70a1ff','#7bed9f','#ffa502','#ffffff'];
+  const x=Math.random()*canvas.width*.8+canvas.width*.1;
+  const y=Math.random()*canvas.height*.45+canvas.height*.08;
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<36;i++){
+    const angle=(Math.PI*2/36)*i;
+    const speed=1.8+Math.random()*4.2;
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      alpha:1,
+      color
+    });
+  }
+}
+
+function startFireworks(){
+  canvas.classList.add('active');
+  if(fireworksRunning) return;
+  fireworksRunning=true;
+  spawnBurst();
+  setInterval(()=>{ if(document.getElementById('finale').classList.contains('visible')) spawnBurst(); },950);
+
+  (function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles=particles.filter(p=>p.alpha>0.02);
+    for(const p of particles){
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.vy+=0.05;
+      p.alpha*=0.965;
+      ctx.globalAlpha=p.alpha;
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,2.8,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(loop);
+  })();
+}
 </script>
 </body>
 </html>
