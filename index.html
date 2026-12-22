@@ -56,12 +56,13 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
 .modal.show{display:grid;animation:fade .3s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal-inner{width:min(100%,430px);text-align:center}
-.envelope{position:relative;width:min(82vw,330px);height:210px;margin:0 auto 22px;background:#e8d2a9;border-radius:5px;box-shadow:0 18px 50px #0009;cursor:pointer;perspective:700px}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#d1b98c 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49%,#d1b98c 50%) right/50% 100% no-repeat}
-.flap{position:absolute;z-index:2;top:0;left:0;width:100%;height:58%;background:#f5e4c3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;filter:drop-shadow(0 3px 2px #9b8057)}
+.envelope{position:relative;width:min(82vw,330px);height:210px;margin:0 auto 22px;background:linear-gradient(145deg,#1d3768,#0b1938 72%);border:1px solid #d8b96f;border-radius:7px;box-shadow:0 0 0 4px #d8b96f22,0 18px 50px #0009,0 0 28px #d8b96f33;cursor:pointer;perspective:700px;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#142b53 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49%,#102348 50%) right/50% 100% no-repeat;border-bottom:1px solid #d8b96f88}
+.envelope:after{content:"";position:absolute;inset:9px;border:1px solid #d8b96f66;border-radius:4px;pointer-events:none}
+.flap{position:absolute;z-index:2;top:0;left:0;width:100%;height:58%;background:linear-gradient(145deg,#294878,#142b53);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s;filter:drop-shadow(0 3px 3px #020817);border-top:1px solid #f4d98d}
 .envelope.open .flap{transform:rotateX(180deg)}
-.envelope-heart{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);font-size:34px;transition:opacity .3s}
-.envelope.open .envelope-heart{opacity:0}
+.envelope-heart{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:48px;height:48px;border:1px solid #f2d68e;border-radius:50%;display:grid;place-items:center;font-size:25px;color:#ffe6a0;background:radial-gradient(circle,#304d7c,#14274a);box-shadow:0 0 18px #e8c97877;transition:opacity .3s,transform .3s}
+.envelope.open .envelope-heart{opacity:0;transform:translate(-50%,-50%) scale(.5)}
 .letter-card{display:none;background:#fff8e9;color:#493c36;text-align:left;padding:27px 25px;border-radius:5px;box-shadow:0 15px 45px #0009;line-height:1.8;animation:letterUp .8s both}
 .letter-card.show{display:block}
 @keyframes letterUp{from{opacity:0;transform:translateY(35px) scale(.95)}to{opacity:1;transform:none}}
@@ -110,7 +111,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Presente para Carla" onclick="backdropClose(event)">
   <div class="modal-inner">
-    <div class="modal-caption" id="caption">Seu presente está aqui. Toque no envelope 💌</div>
+    <div class="modal-caption" id="caption">Seu presente está aqui. Toque no envelope dourado 💌</div>
     <div class="envelope" id="envelope" onclick="openEnvelope()">
       <div class="flap"></div><div class="envelope-heart">💙</div>
     </div>
@@ -132,7 +133,7 @@ const gifts=[
  {title:'Tudo que ainda vamos viver 🎄',text:'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'}
 ];
 let selected=0;
-function openGift(n){selected=n;document.getElementById('modal').classList.add('show');document.getElementById('envelope').classList.remove('open');document.getElementById('giftLetter').classList.remove('show');document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope 💌';document.getElementById('giftTitle').textContent=gifts[n].title;document.getElementById('giftText').textContent=gifts[n].text;document.body.style.overflow='hidden'}
+function openGift(n){selected=n;document.getElementById('modal').classList.add('show');document.getElementById('envelope').classList.remove('open');document.getElementById('giftLetter').classList.remove('show');document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope dourado 💌';document.getElementById('giftTitle').textContent=gifts[n].title;document.getElementById('giftText').textContent=gifts[n].text;document.body.style.overflow='hidden'}
 function openEnvelope(){document.getElementById('envelope').classList.add('open');document.getElementById('caption').textContent='Uma cartinha especial para você...';setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550)}
 function closeGift(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
 function backdropClose(e){if(e.target.id==='modal')closeGift()}
