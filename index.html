@@ -3,309 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#9db2ce">
+<meta name="theme-color" content="#071126">
 <title>Para Carla 💙</title>
 <style>
 :root{
-  --sky-top:#7e96b8;
-  --sky-mid:#c7d4e6;
-  --snow:#f5f8fc;
-  --pine:#1f4332;
-  --pine-dark:#142d22;
-  --red:#9b1f24;
-  --gold:#e8be59;
-  --cream:#fbf6ec;
-  --envelope:#efe6d5;
-  --envelope-dark:#e3d6bf;
-  --ink:#3d322c;
+  --night:#071126;--blue:#10254c;--gold:#ffe7a3;--cream:#fff8e9;--ink:#493c36;
+  --pine:#1a3d2b;--red:#9b1f24;--env:#efe6d5;--env-dark:#e1d3ba;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  color:var(--ink);
-  font-family:Georgia,'Times New Roman',serif;
-  background:linear-gradient(180deg,#1f3154 0%,#4f6c96 24%,#9fb4d1 50%,#dde6f2 75%,#f5f8fc 100%);
-  min-height:100vh;
+  margin:0;color:#fff;font-family:Georgia,'Times New Roman',serif;
+  background:radial-gradient(ellipse at 50% 10%,#263d73 0,#10244b 36%,#071126 78%);
   overflow-x:hidden;
 }
-
-/* Fundo de estrelas e neve */
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .star{
   position:absolute;width:3px;height:3px;border-radius:50%;
-  background:#fff8db;box-shadow:0 0 8px 2px #fff2ba;
+  background:#fff6d5;box-shadow:0 0 9px 2px #fff5c2;
   animation:twinkle var(--dur) ease-in-out infinite alternate;
 }
-@keyframes twinkle{
-  from{opacity:.2;transform:scale(.65)}
-  to{opacity:1;transform:scale(1.3)}
-}
+@keyframes twinkle{from{opacity:.18;transform:scale(.65)}to{opacity:1;transform:scale(1.35)}}
 .snow{
-  position:fixed;top:-14px;z-index:2;color:#fff;pointer-events:none;
-  text-shadow:0 0 6px rgba(255,255,255,.9);
-  animation:fall linear infinite;
+  position:fixed;top:-12px;z-index:5;color:#fff;pointer-events:none;
+  text-shadow:0 0 7px #fff;animation:fall linear infinite;
 }
-@keyframes fall{
-  to{transform:translateY(112vh) rotate(360deg)}
-}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 
-/* Conteúdo principal */
-main{
-  position:relative;z-index:3;
-  width:min(100% - 28px,680px);
-  margin:auto;padding:42px 0 80px;text-align:center;
-}
-.kicker{
-  font:11px Arial,sans-serif;letter-spacing:4px;
-  text-transform:uppercase;color:#f3e5bc;
-  text-shadow:0 1px 6px rgba(0,0,0,.35);
-}
-h1{
-  font-size:clamp(38px,9vw,60px);font-weight:normal;font-style:italic;
-  color:#fff7e2;margin:10px 0 6px;
-  text-shadow:0 2px 18px rgba(15,28,55,.45);
-}
-.sub{
-  font:13px Arial,sans-serif;letter-spacing:1px;
-  color:#eef3fc;text-shadow:0 1px 4px rgba(0,0,0,.3);
-}
+main{position:relative;z-index:1;width:min(100% - 28px,680px);margin:auto;padding:38px 0 76px;text-align:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e2d3a6}
+h1{font-size:clamp(36px,9vw,58px);font-weight:normal;color:#fff0c8;margin:12px 0 7px;text-shadow:0 0 24px #ffe6a455}
+.sub{font:13px Arial,sans-serif;letter-spacing:1px;color:#cbd5ee}
 
-/* Cartão inicial */
 .intro{
-  margin:30px auto 0;max-width:540px;padding:34px 28px 28px;
-  border:1px solid #d9cbb1;border-radius:6px;
-  background:var(--cream);color:var(--ink);
-  box-shadow:0 20px 55px rgba(18,32,58,.28);
-  position:relative;animation:float 4.5s ease-in-out infinite;
+  margin:32px auto 0;max-width:540px;padding:30px 24px 26px;
+  border:1px solid #d8c58b88;border-radius:8px;
+  background:linear-gradient(145deg,#fff9ec,#f0e1c4);color:var(--ink);
+  box-shadow:0 18px 55px #0008;position:relative;animation:float 4s ease-in-out infinite;
 }
 .intro:before{
-  content:"✦";position:absolute;top:-16px;left:calc(50% - 16px);
-  width:32px;height:32px;border-radius:50%;
-  background:var(--red);color:#fff2c6;
-  display:grid;place-items:center;font-size:16px;
-  box-shadow:0 4px 14px rgba(155,31,36,.45);
+  content:"✦";position:absolute;top:-17px;left:calc(50% - 15px);
+  width:30px;height:30px;border-radius:50%;background:#f5e5b8;color:#9d7841;
+  display:grid;place-items:center;font-size:18px;box-shadow:0 0 20px #ffe6a0;
 }
-.intro h2{
-  font-size:26px;font-weight:normal;font-style:italic;
-  color:var(--red);margin:6px 0 18px;
-}
+@keyframes float{50%{transform:translateY(-7px)}}
+.intro h2{font-size:27px;font-weight:normal;color:#8d6943;margin:5px 0 18px}
 .intro p{font-size:16px;line-height:1.85;text-align:left;margin:0 0 12px}
-.signature{
-  text-align:right!important;font-style:italic;
-  color:var(--pine);margin-top:20px!important;
-}
-@keyframes float{50%{transform:translateY(-6px)}}
+.signature{text-align:right!important;font-style:italic;color:#8d6943;margin-top:20px!important}
 
-button.btn{
-  font:bold 12px Arial,sans-serif;letter-spacing:1.3px;
-  border:1px solid #e6c675;border-radius:30px;padding:15px 24px;
-  background:linear-gradient(135deg,var(--red),#75161a);
-  color:#fff6e2;cursor:pointer;
-  box-shadow:0 8px 24px rgba(25,18,18,.28);
+button{
+  font:bold 12px Arial,sans-serif;letter-spacing:1.3px;border:1px solid #f4dda0;
+  border-radius:30px;padding:15px 22px;background:linear-gradient(135deg,#ffefc6,#d8b96f);
+  color:#152348;cursor:pointer;box-shadow:0 8px 24px #0005;
   transition:transform .25s,box-shadow .25s;
 }
-button.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,18,18,.35)}
-.continue{margin-top:26px}
-.down{
-  display:block;margin:22px auto 0;color:#eef3fb;
-  font:11px Arial,sans-serif;letter-spacing:2.5px;
-  animation:bob 1.6s infinite;text-shadow:0 1px 4px rgba(0,0,0,.35);
-}
-@keyframes bob{50%{transform:translateY(6px)}}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
+.continue{margin-top:25px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #ffe6a01b,0 8px 24px #0005}}
+.down{display:block;margin:30px auto 0;color:#e8d9a9;font:12px Arial,sans-serif;letter-spacing:2px;animation:bob 1.5s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
 
-/* Seção da Árvore de Natal */
-#christmas{
-  position:relative;padding-top:78px;min-height:100vh;
-  scroll-margin-top:10px;
-}
-.section-title{
-  font-size:clamp(30px,7vw,42px);font-weight:normal;font-style:italic;
-  color:var(--pine-dark);margin:0 0 8px;
-  text-shadow:0 1px 12px rgba(255,255,255,.75);
-}
-.section-sub{
-  font:13px Arial,sans-serif;color:#354a66;margin:0 0 18px;
-}
+#christmas{padding-top:70px;min-height:100vh;scroll-margin-top:15px}
+.section-title{font-size:clamp(28px,7vw,42px);font-weight:normal;color:#ffedc1;margin:0 0 8px}
+.section-sub{font:13px Arial,sans-serif;color:#c8d1e8;margin:0 0 14px}
 
-.tree-scene{
-  position:relative;margin:10px auto 0;width:min(100%,460px);
-  padding:10px 0 0;
+/* Cena da árvore estilo vídeo + neve na base */
+.tree-stage{
+  position:relative;
+  width:min(100%,520px);
+  margin:14px auto 0;
+  padding:14px 12px 18px;
+  border-radius:22px;
+  background:linear-gradient(180deg,#4c668d 0%,#8ea6c7 52%,#dce6f2 82%,#f5f8fc 100%);
+  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.25);
+  overflow:hidden;
+}
+.tree-stage:after{
+  content:"";
+  position:absolute;left:-10%;right:-10%;bottom:-38px;height:96px;
+  background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
+  border-radius:50%;
+  z-index:1;
 }
 .tree-svg{
+  position:relative;z-index:2;
   width:100%;height:auto;display:block;
-  filter:drop-shadow(0 16px 20px rgba(22,38,60,.25));
+  filter:drop-shadow(0 14px 18px rgba(10,20,38,.35));
+}
+.star-pulse{
+  transform-origin:260px 62px;
+  animation:starPulse 2.2s ease-in-out infinite alternate;
+}
+@keyframes starPulse{
+  from{transform:scale(.96);filter:drop-shadow(0 0 8px #ffe99e)}
+  to{transform:scale(1.08);filter:drop-shadow(0 0 22px #ffd859)}
+}
+.bulb{animation:bulbBlink 1.5s ease-in-out infinite alternate}
+.bulb.b2{animation-delay:.35s}
+.bulb.b3{animation-delay:.7s}
+.bulb.b4{animation-delay:1.05s}
+@keyframes bulbBlink{
+  from{opacity:.35;transform:scale(.82)}
+  to{opacity:1;transform:scale(1.22)}
 }
 
-/* Animação da estrela e luzinhas da árvore */
-.svg-star{
-  transform-origin:200px 44px;
-  animation:starGlow 2s ease-in-out infinite alternate;
-}
-@keyframes starGlow{
-  from{transform:scale(1);filter:drop-shadow(0 0 6px #ffe68c)}
-  to{transform:scale(1.1);filter:drop-shadow(0 0 16px #ffd44d)}
-}
-.light{animation:twinkleLight 1.5s ease-in-out infinite alternate}
-.light.l2{animation-delay:.4s}
-.light.l3{animation-delay:.8s}
-.light.l4{animation-delay:1.1s}
-@keyframes twinkleLight{
-  from{opacity:.35;transform:scale(.85)}
-  to{opacity:1;transform:scale(1.15)}
-}
-
-/* Presentes embaixo da árvore */
-.gifts-title{
-  margin:14px 0 6px;color:var(--pine-dark);
-  font-size:23px;font-weight:normal;font-style:italic;
-}
-.gifts-hint{font:12px Arial,sans-serif;color:#415673;margin:0 0 16px}
+/* Presentes grandes na base da árvore */
+.gifts-title{margin:26px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
+.gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
 .gifts{
+  position:relative;z-index:3;
   display:flex;justify-content:center;align-items:flex-end;
-  gap:16px;flex-wrap:wrap;margin-top:-12px;position:relative;z-index:4;
+  gap:16px;flex-wrap:wrap;
+  margin-top:-46px;
 }
-.gift{
-  border:0;background:none;padding:0;cursor:pointer;
-  transition:transform .28s ease;
+.gift-btn{
+  border:0;background:none;padding:0;box-shadow:none;cursor:pointer;
   animation:giftFloat 3s ease-in-out infinite;
-  filter:drop-shadow(0 8px 10px rgba(20,35,55,.22));
+  filter:drop-shadow(0 14px 16px rgba(6,15,35,.48));
+  transition:transform .28s ease;
 }
-.gift:nth-child(2){animation-delay:.45s}
-.gift:nth-child(3){animation-delay:.9s}
-.gift:hover{transform:translateY(-10px) scale(1.08) rotate(-2deg)}
-.gift svg{display:block;width:96px;height:auto}
-@keyframes giftFloat{50%{transform:translateY(-6px)}}
+.gift-btn:nth-child(2){animation-delay:.45s}
+.gift-btn:nth-child(3){animation-delay:.9s}
+.gift-btn:hover{box-shadow:none;transform:translateY(-12px) scale(1.06)}
+.gift-btn svg{display:block;width:clamp(112px,29vw,156px);height:auto}
+@keyframes giftFloat{50%{transform:translateY(-7px)}}
 
-/* Paisagem de neve no rodapé */
-.snow-ground{
-  position:fixed;left:0;right:0;bottom:0;height:150px;
-  pointer-events:none;z-index:1;
-  background:
-    radial-gradient(ellipse 65% 110% at 15% 105%,#fff 55%,transparent 56%),
-    radial-gradient(ellipse 75% 120% at 82% 108%,#eef3fa 58%,transparent 59%),
-    linear-gradient(180deg,transparent 0%,rgba(245,248,252,.85) 100%);
-}
-.footer{
-  margin-top:46px;color:#516582;font:10px Arial,sans-serif;
-  letter-spacing:2px;position:relative;z-index:3;
-}
+.footer{margin-top:52px;color:#aab6d6;font:10px Arial,sans-serif;letter-spacing:2px}
 
-/* Modal do Envelope e Carta */
+/* Modal & Envelope estilo vídeo */
 .modal{
-  position:fixed;inset:0;z-index:20;
-  background:rgba(20,30,48,.68);
-  display:none;place-items:center;padding:20px;
-  backdrop-filter:blur(7px);
+  position:fixed;inset:0;z-index:20;background:#030817e3;
+  display:none;place-items:center;padding:20px;backdrop-filter:blur(7px);
 }
-.modal.show{display:grid;animation:fade .3s ease}
+.modal.show{display:grid;animation:fade .3s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal-inner{width:min(100%,440px);text-align:center}
-.modal-caption{
-  color:#f9f4ea;font:13px Arial,sans-serif;margin-bottom:14px;
-  letter-spacing:.3px;text-shadow:0 1px 4px rgba(0,0,0,.4);
-}
+.modal-caption{color:#e6dfcc;font:12px Arial,sans-serif;margin-bottom:14px}
 
-/* Envelope creme estilo vídeo com selo de cera vermelho */
 .envelope{
-  position:relative;width:min(86vw,340px);height:220px;
-  margin:0 auto 20px;
-  background:var(--envelope-dark);
-  border-radius:4px;
-  box-shadow:0 20px 45px rgba(0,0,0,.35);
-  cursor:pointer;perspective:900px;
+  position:relative;width:min(86vw,340px);height:218px;
+  margin:0 auto 20px;background:var(--env-dark);border-radius:5px;
+  box-shadow:0 20px 50px rgba(0,0,0,.55);cursor:pointer;perspective:900px;
 }
-/* Interior verde-escuro */
-.envelope-inside{
-  position:absolute;inset:0;background:var(--pine);
-  border-radius:4px;overflow:hidden;
-}
-/* Abas laterais e inferior do envelope */
-.envelope-front{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
+.envelope-inside{position:absolute;inset:0;background:var(--pine);border-radius:5px}
+.envelope-sides{
+  position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:5px;
   background:
-    linear-gradient(146deg,transparent 49.5%,var(--envelope) 50%) left/50% 100% no-repeat,
-    linear-gradient(214deg,transparent 49.5%,#eadfcd 50%) right/50% 100% no-repeat;
-  border-radius:4px;
+    linear-gradient(146deg,transparent 49.5%,var(--env) 50%) left/50% 100% no-repeat,
+    linear-gradient(214deg,transparent 49.5%,#e7dcc8 50%) right/50% 100% no-repeat;
 }
 .envelope-bottom{
-  position:absolute;left:0;right:0;bottom:0;height:62%;z-index:3;
-  background:var(--cream);
-  clip-path:polygon(0 100%,50% 12%,100% 100%);
-  filter:drop-shadow(0 -2px 3px rgba(0,0,0,.07));
-  display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:26px;pointer-events:none;
+  position:absolute;left:0;right:0;bottom:0;height:62%;z-index:3;pointer-events:none;
+  background:var(--cream);clip-path:polygon(0 100%,50% 12%,100% 100%);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;
 }
-.envelope-name{
-  font-family:Georgia,serif;font-style:italic;font-size:21px;
-  color:var(--ink);letter-spacing:.5px;
-}
-/* Aba superior que abre */
+.envelope-name{font-style:italic;font-size:21px;color:var(--ink)}
 .flap{
   position:absolute;z-index:4;top:0;left:0;width:100%;height:58%;
-  background:linear-gradient(180deg,#f5efe3,#e9decb);
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  transform-origin:top;
-  transition:transform .8s cubic-bezier(.4,.0,.2,1);
-  filter:drop-shadow(0 3px 4px rgba(0,0,0,.14));
+  background:linear-gradient(180deg,#f6f0e4,#e8ddc9);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;
+  transition:transform .8s cubic-bezier(.4,0,.2,1);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));
 }
 .envelope.open .flap{transform:rotateX(180deg);z-index:1}
-
-/* Selo de cera vermelho com estrela */
 .wax-seal{
-  position:absolute;z-index:5;left:50%;top:50%;
-  transform:translate(-50%,-50%);
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
   width:52px;height:52px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#c73238,var(--red) 60%,#6d1216);
-  box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.15);
+  background:radial-gradient(circle at 35% 30%,#c83238,var(--red) 62%,#6b1014);
+  box-shadow:0 5px 14px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.18);
   display:grid;place-items:center;color:#f7e2a8;font-size:22px;
-  transition:opacity .3s ease,transform .35s ease;
+  transition:opacity .3s,transform .35s;
 }
-.envelope.open .wax-seal{
-  opacity:0;transform:translate(-50%,-50%) scale(.45);pointer-events:none;
-}
+.envelope.open .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.45);pointer-events:none}
 
-/* Carta interna */
 .letter-card{
-  display:none;background:var(--cream);color:var(--ink);
-  text-align:left;padding:28px 26px 26px;border-radius:4px;
-  box-shadow:0 18px 48px rgba(0,0,0,.38);
-  border:1px solid #dfd3bc;
-  position:relative;overflow:hidden;
-  line-height:1.82;animation:letterUp .7s ease both;
+  display:none;background:#fff8e9;color:#493c36;text-align:left;
+  padding:28px 25px;border-radius:6px;box-shadow:0 15px 45px #0009;
+  line-height:1.8;animation:letterUp .8s both;position:relative;overflow:hidden;
 }
 .letter-card:before{
   content:"";position:absolute;top:0;left:0;right:0;height:8px;
-  background:repeating-linear-gradient(
-    90deg,var(--pine) 0 18px,var(--red) 18px 36px,var(--gold) 36px 42px
-  );
+  background:repeating-linear-gradient(90deg,var(--pine) 0 18px,var(--red) 18px 36px,#e8be59 36px 42px);
 }
 .letter-card.show{display:block}
-@keyframes letterUp{
-  from{opacity:0;transform:translateY(30px) scale(.96)}
-  to{opacity:1;transform:none}
-}
-.letter-date{
-  text-align:center;font:11px Arial,sans-serif;letter-spacing:2.5px;
-  text-transform:uppercase;color:var(--pine);margin:4px 0 8px;
-}
-.letter-card h3{
-  text-align:center;font-weight:normal;font-style:italic;
-  color:var(--red);font-size:25px;margin:0 0 16px;
-}
-.letter-card p{font-size:15.5px;margin:0 0 12px}
+@keyframes letterUp{from{opacity:0;transform:translateY(35px) scale(.95)}to{opacity:1;transform:none}}
+.letter-card h3{text-align:center;font-weight:normal;color:#8d6943;font-size:24px;margin:4px 0 15px}
+.letter-card p{font-size:15px;margin:0 0 12px}
 .close{margin-top:18px}
-
-@media(min-width:600px){
-  main{padding-top:54px}
-  .intro{padding:40px 42px}
-}
+@media(min-width:600px){main{padding-top:50px}.intro{padding:36px 42px}}
 </style>
 </head>
 <body>
 <div id="sky"></div>
-<div class="snow-ground"></div>
-
 <main>
   <div class="kicker">Uma surpresa feita com carinho</div>
   <h1>Para Carla 💙</h1>
@@ -318,7 +207,7 @@ button.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,18,18
     <p class="signature">Com carinho, Gustavo 💙</p>
   </section>
 
-  <button class="btn continue" onclick="document.getElementById('christmas').scrollIntoView({behavior:'smooth'})">
+  <button class="continue" onclick="document.getElementById('christmas').scrollIntoView({behavior:'smooth'})">
     VER A SURPRESA DE NATAL ↓
   </button>
   <span class="down">ROLE A PÁGINA PARA CONTINUAR</span>
@@ -327,102 +216,104 @@ button.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,18,18
     <h2 class="section-title">Um Natal especial para você</h2>
     <p class="section-sub">A árvore está cheia de surpresas. Escolha um presente! ✨</p>
 
-    <div class="tree-scene">
-      <!-- Árvore de Natal ilustrada em SVG -->
-      <svg class="tree-svg" viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal ilustrada">
+    <div class="tree-stage">
+      <svg class="tree-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada">
         <defs>
-          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff2a6" stop-opacity=".95"/>
-            <stop offset="60%" stop-color="#f4c44e" stop-opacity=".28"/>
-            <stop offset="100%" stop-color="#f4c44e" stop-opacity="0"/>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4b8" stop-opacity=".95"/>
+            <stop offset="55%" stop-color="#f3c64f" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#f3c64f" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff4b8"/>
-            <stop offset="50%" stop-color="#f0c048"/>
-            <stop offset="100%" stop-color="#c98e1e"/>
+          <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff7c8"/>
+            <stop offset="55%" stop-color="#ecc04c"/>
+            <stop offset="100%" stop-color="#b97d15"/>
           </linearGradient>
-          <linearGradient id="pine1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4e8a4f"/>
-            <stop offset="100%" stop-color="#224c30"/>
+          <linearGradient id="branchA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4e8a4a"/>
+            <stop offset="100%" stop-color="#1b4227"/>
           </linearGradient>
-          <linearGradient id="pine2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3f7a44"/>
-            <stop offset="100%" stop-color="#193b25"/>
+          <linearGradient id="branchB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c753d"/>
+            <stop offset="100%" stop-color="#13311d"/>
           </linearGradient>
-          <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#5c3d28"/>
-            <stop offset="50%" stop-color="#7c5338"/>
-            <stop offset="100%" stop-color="#472e1e"/>
+          <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4b2f1d"/>
+            <stop offset="50%" stop-color="#754c32"/>
+            <stop offset="100%" stop-color="#3b2314"/>
           </linearGradient>
         </defs>
 
-        <!-- Halo da estrela -->
-        <circle cx="200" cy="46" r="46" fill="url(#starGlow)"/>
-
-        <!-- Sombra na neve -->
-        <ellipse cx="200" cy="404" rx="125" ry="15" fill="rgba(26,48,74,.14)"/>
-
-        <!-- Tronco -->
-        <rect x="180" y="348" width="40" height="58" rx="4" fill="url(#trunk)"/>
-
-        <!-- Camadas de galhos (de baixo para cima) -->
-        <path d="M200 220 C150 280, 92 330, 52 362 C95 360, 128 372, 152 360 C175 372, 225 372, 248 360 C272 372, 305 360, 348 362 C308 330, 250 280, 200 220Z" fill="url(#pine2)"/>
-        <path d="M200 175 C155 232, 108 278, 72 308 C112 305, 138 318, 162 306 C182 318, 218 318, 238 306 C262 318, 288 305, 328 308 C292 278, 245 232, 200 175Z" fill="url(#pine1)"/>
-        <path d="M200 130 C162 180, 122 222, 94 252 C128 248, 150 260, 172 248 C188 260, 212 260, 228 248 C250 260, 272 248, 306 252 C278 222, 238 180, 200 130Z" fill="url(#pine2)"/>
-        <path d="M200 88 C170 130, 140 165, 118 194 C146 190, 166 200, 182 192 C194 200, 206 200, 218 192 C234 200, 254 190, 282 194 C260 165, 230 130, 200 88Z" fill="url(#pine1)"/>
-        <path d="M200 54 C180 86, 158 112, 142 138 C166 135, 182 144, 200 136 C218 144, 234 135, 258 138 C242 112, 220 86, 200 54Z" fill="#4f9152"/>
-
-        <!-- Fios de luzinhas douradas -->
-        <path d="M150 136 Q200 154 252 134" fill="none" stroke="#f7e29a" stroke-width="1.8" opacity=".65"/>
-        <path d="M124 194 Q200 220 278 192" fill="none" stroke="#f7e29a" stroke-width="2" opacity=".65"/>
-        <path d="M100 252 Q200 284 302 250" fill="none" stroke="#f7e29a" stroke-width="2" opacity=".65"/>
-        <path d="M76 312 Q200 348 324 310" fill="none" stroke="#f7e29a" stroke-width="2.2" opacity=".65"/>
-
-        <!-- Estrela dourada no topo -->
-        <g class="svg-star">
-          <polygon points="200,14 209,36 232,37 214,52 220,75 200,62 180,75 186,52 168,37 191,36" fill="url(#starGrad)" stroke="#fff3be" stroke-width="1.5"/>
+        <!-- Pinheiros ao fundo -->
+        <g fill="#6d899d" opacity=".45">
+          <polygon points="75,330 40,420 110,420"/>
+          <polygon points="120,350 92,425 148,425"/>
+          <polygon points="440,330 405,420 475,420"/>
+          <polygon points="395,350 368,425 422,425"/>
         </g>
 
-        <!-- Bolas de Natal (vermelho, azul, dourado, rosa) -->
+        <!-- Halo da estrela -->
+        <circle cx="260" cy="64" r="62" fill="url(#halo)"/>
+
+        <!-- Tronco -->
+        <rect x="234" y="425" width="52" height="68" rx="5" fill="url(#bark)"/>
+
+        <!-- Camadas densas da árvore -->
+        <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
+        <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
+        <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
+        <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
+        <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#549650"/>
+
+        <!-- Guirlandas -->
+        <path d="M192 164 Q260 190 328 162" fill="none" stroke="#f7e29a" stroke-width="2.6" opacity=".7"/>
+        <path d="M154 234 Q260 268 366 232" fill="none" stroke="#f7e29a" stroke-width="2.8" opacity=".7"/>
+        <path d="M122 306 Q260 346 398 304" fill="none" stroke="#f7e29a" stroke-width="3" opacity=".7"/>
+        <path d="M92 380 Q260 426 428 378" fill="none" stroke="#f7e29a" stroke-width="3.2" opacity=".7"/>
+
+        <!-- Estrela dourada -->
+        <g class="star-pulse">
+          <polygon points="260,18 273,48 306,50 280,71 289,104 260,86 231,104 240,71 214,50 247,48" fill="url(#goldStar)" stroke="#fff7cf" stroke-width="2"/>
+        </g>
+
+        <!-- Bolas coloridas -->
         <g>
-          <circle cx="176" cy="128" r="9" fill="#b8252a"/><circle cx="173" cy="125" r="2.8" fill="#fff" opacity=".6"/>
-          <circle cx="222" cy="130" r="8.5" fill="#e8be59"/><circle cx="219" cy="127" r="2.6" fill="#fff" opacity=".7"/>
-          <circle cx="152" cy="186" r="11" fill="#4f7fa8"/><circle cx="148" cy="182" r="3.2" fill="#fff" opacity=".6"/>
-          <circle cx="204" cy="176" r="10" fill="#b8252a"/><circle cx="201" cy="172" r="3" fill="#fff" opacity=".6"/>
-          <circle cx="246" cy="188" r="9.5" fill="#e7a5ad"/><circle cx="243" cy="185" r="2.8" fill="#fff" opacity=".65"/>
-          <circle cx="132" cy="242" r="11.5" fill="#e8be59"/><circle cx="128" cy="238" r="3.5" fill="#fff" opacity=".65"/>
-          <circle cx="182" cy="236" r="12" fill="#b8252a"/><circle cx="178" cy="232" r="3.5" fill="#fff" opacity=".6"/>
-          <circle cx="232" cy="240" r="11" fill="#4f7fa8"/><circle cx="228" cy="236" r="3.2" fill="#fff" opacity=".6"/>
-          <circle cx="272" cy="246" r="10" fill="#b8252a"/><circle cx="269" cy="243" r="3" fill="#fff" opacity=".6"/>
-          <circle cx="106" cy="306" r="12.5" fill="#b8252a"/><circle cx="102" cy="302" r="3.6" fill="#fff" opacity=".6"/>
-          <circle cx="158" cy="298" r="11.5" fill="#e7a5ad"/><circle cx="154" cy="294" r="3.4" fill="#fff" opacity=".65"/>
-          <circle cx="212" cy="308" r="13" fill="#e8be59"/><circle cx="208" cy="304" r="3.8" fill="#fff" opacity=".7"/>
-          <circle cx="264" cy="300" r="12" fill="#b8252a"/><circle cx="260" cy="296" r="3.5" fill="#fff" opacity=".6"/>
-          <circle cx="304" cy="312" r="11" fill="#4f7fa8"/><circle cx="300" cy="308" r="3.2" fill="#fff" opacity=".6"/>
-          <circle cx="136" cy="348" r="12" fill="#4f7fa8"/><circle cx="132" cy="344" r="3.4" fill="#fff" opacity=".6"/>
-          <circle cx="242" cy="348" r="12" fill="#b8252a"/><circle cx="238" cy="344" r="3.4" fill="#fff" opacity=".6"/>
+          <circle cx="225" cy="154" r="11" fill="#b8252a"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".65"/>
+          <circle cx="294" cy="156" r="10.5" fill="#e8be59"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".7"/>
+          <circle cx="192" cy="222" r="13" fill="#4f7fa8"/><circle cx="187" cy="217" r="4" fill="#fff" opacity=".6"/>
+          <circle cx="262" cy="214" r="12" fill="#b8252a"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".6"/>
+          <circle cx="326" cy="226" r="11.5" fill="#e7a5ad"/><circle cx="322" cy="222" r="3.4" fill="#fff" opacity=".65"/>
+          <circle cx="164" cy="296" r="14" fill="#e8be59"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".65"/>
+          <circle cx="232" cy="292" r="14.5" fill="#b8252a"/><circle cx="227" cy="287" r="4.2" fill="#fff" opacity=".6"/>
+          <circle cx="298" cy="298" r="13.5" fill="#4f7fa8"/><circle cx="293" cy="293" r="4" fill="#fff" opacity=".6"/>
+          <circle cx="358" cy="304" r="12.5" fill="#b8252a"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".6"/>
+          <circle cx="134" cy="376" r="15" fill="#b8252a"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".6"/>
+          <circle cx="204" cy="372" r="14" fill="#e7a5ad"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".65"/>
+          <circle cx="274" cy="384" r="15.5" fill="#e8be59"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".7"/>
+          <circle cx="342" cy="376" r="14.5" fill="#b8252a"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".6"/>
+          <circle cx="398" cy="384" r="13.5" fill="#4f7fa8"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".6"/>
         </g>
 
         <!-- Luzinhas piscando -->
-        <g fill="#fff0ad">
-          <circle class="light" cx="192" cy="108" r="3.8"/>
-          <circle class="light l2" cx="212" cy="114" r="3.2"/>
-          <circle class="light l3" cx="164" cy="144" r="4"/>
-          <circle class="light l4" cx="238" cy="142" r="3.8"/>
-          <circle class="light l2" cx="138" cy="202" r="4.2"/>
-          <circle class="light" cx="182" cy="208" r="3.8"/>
-          <circle class="light l3" cx="228" cy="204" r="4"/>
-          <circle class="light l4" cx="268" cy="200" r="3.6"/>
-          <circle class="light" cx="116" cy="262" r="4.2"/>
-          <circle class="light l3" cx="164" cy="268" r="4"/>
-          <circle class="light l2" cx="212" cy="272" r="4.4"/>
-          <circle class="light l4" cx="256" cy="266" r="4"/>
-          <circle class="light" cx="294" cy="258" r="3.8"/>
-          <circle class="light l2" cx="92" cy="322" r="4.4"/>
-          <circle class="light l4" cx="144" cy="328" r="4.2"/>
-          <circle class="light l3" cx="194" cy="334" r="4.6"/>
-          <circle class="light" cx="248" cy="330" r="4.2"/>
-          <circle class="light l2" cx="298" cy="324" r="4.2"/>
+        <g fill="#fff2b2">
+          <circle class="bulb" cx="245" cy="134" r="4.5"/>
+          <circle class="bulb b2" cx="278" cy="142" r="4"/>
+          <circle class="bulb b3" cx="208" cy="176" r="5"/>
+          <circle class="bulb b4" cx="314" cy="174" r="4.8"/>
+          <circle class="bulb b2" cx="174" cy="248" r="5.2"/>
+          <circle class="bulb" cx="236" cy="256" r="4.8"/>
+          <circle class="bulb b3" cx="294" cy="252" r="5"/>
+          <circle class="bulb b4" cx="352" cy="246" r="4.6"/>
+          <circle class="bulb" cx="144" cy="326" r="5.2"/>
+          <circle class="bulb b3" cx="210" cy="336" r="5"/>
+          <circle class="bulb b2" cx="272" cy="342" r="5.4"/>
+          <circle class="bulb b4" cx="332" cy="334" r="5"/>
+          <circle class="bulb" cx="384" cy="324" r="4.8"/>
+          <circle class="bulb b2" cx="112" cy="402" r="5.4"/>
+          <circle class="bulb b4" cx="182" cy="410" r="5.2"/>
+          <circle class="bulb b3" cx="250" cy="418" r="5.6"/>
+          <circle class="bulb" cx="318" cy="412" r="5.2"/>
+          <circle class="bulb b2" cx="388" cy="404" r="5.2"/>
         </g>
       </svg>
     </div>
@@ -431,39 +322,39 @@ button.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,18,18
     <p class="gifts-hint">Toque em cada um para abrir uma surpresa 💌</p>
 
     <div class="gifts">
-      <!-- Presente 1: Vermelho -->
-      <button class="gift" aria-label="Abrir presente um" onclick="openGift(0)">
-        <svg viewBox="0 0 110 105" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="34" width="82" height="62" rx="4" fill="#b12b30"/>
-          <rect x="10" y="24" width="90" height="16" rx="3" fill="#c9393f"/>
-          <rect x="49" y="24" width="12" height="72" fill="#f5e6c8"/>
-          <path d="M55 24 C42 4, 20 8, 32 24 Z" fill="#f5e6c8"/>
-          <path d="M55 24 C68 4, 90 8, 78 24 Z" fill="#f5e6c8"/>
-          <circle cx="55" cy="24" r="5" fill="#e8be59"/>
+      <!-- Presente 1 grande: Vermelho -->
+      <button class="gift-btn" aria-label="Abrir presente um" onclick="openGift(0)">
+        <svg viewBox="0 0 150 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="46" width="118" height="84" rx="6" fill="#a82429"/>
+          <rect x="10" y="32" width="130" height="22" rx="4" fill="#c7353b"/>
+          <rect x="68" y="32" width="14" height="98" fill="#f7ebd2"/>
+          <path d="M75 32 C56 4,26 10,44 32 Z" fill="#f7ebd2"/>
+          <path d="M75 32 C94 4,124 10,106 32 Z" fill="#f7ebd2"/>
+          <circle cx="75" cy="32" r="7" fill="#e8be59"/>
         </svg>
       </button>
 
-      <!-- Presente 2: Azul acinzentado -->
-      <button class="gift" aria-label="Abrir presente dois" onclick="openGift(1)">
-        <svg viewBox="0 0 110 112" xmlns="http://www.w3.org/2000/svg">
-          <rect x="12" y="36" width="86" height="68" rx="4" fill="#6f89a8"/>
-          <rect x="8" y="24" width="94" height="18" rx="3" fill="#819bbb"/>
-          <rect x="48" y="24" width="14" height="80" fill="#a82429"/>
-          <path d="M55 24 C38 2, 16 10, 30 24 Z" fill="#a82429"/>
-          <path d="M55 24 C72 2, 94 10, 80 24 Z" fill="#a82429"/>
-          <circle cx="55" cy="24" r="5" fill="#e8be59"/>
+      <!-- Presente 2 grande: Azul-acinzentado -->
+      <button class="gift-btn" aria-label="Abrir presente dois" onclick="openGift(1)">
+        <svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="48" width="132" height="92" rx="6" fill="#6b84a3"/>
+          <rect x="8" y="32" width="144" height="24" rx="4" fill="#819bbb"/>
+          <rect x="72" y="32" width="16" height="108" fill="#a82429"/>
+          <path d="M80 32 C58 2,28 12,48 32 Z" fill="#a82429"/>
+          <path d="M80 32 C102 2,132 12,112 32 Z" fill="#a82429"/>
+          <circle cx="80" cy="32" r="7" fill="#e8be59"/>
         </svg>
       </button>
 
-      <!-- Presente 3: Rosa claro -->
-      <button class="gift" aria-label="Abrir presente três" onclick="openGift(2)">
-        <svg viewBox="0 0 110 100" xmlns="http://www.w3.org/2000/svg">
-          <rect x="16" y="32" width="78" height="58" rx="4" fill="#e9b8bf"/>
-          <rect x="12" y="22" width="86" height="16" rx="3" fill="#f2cbd0"/>
-          <rect x="49" y="22" width="12" height="68" fill="#ffffff"/>
-          <path d="M55 22 C43 4, 24 8, 34 22 Z" fill="#ffffff"/>
-          <path d="M55 22 C67 4, 86 8, 76 22 Z" fill="#ffffff"/>
-          <circle cx="55" cy="22" r="4.5" fill="#c9393f"/>
+      <!-- Presente 3 grande: Rosa -->
+      <button class="gift-btn" aria-label="Abrir presente três" onclick="openGift(2)">
+        <svg viewBox="0 0 146 134" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="44" width="110" height="80" rx="6" fill="#e6b2b9"/>
+          <rect x="12" y="30" width="122" height="20" rx="4" fill="#f2cbd0"/>
+          <rect x="66" y="30" width="14" height="94" fill="#ffffff"/>
+          <path d="M73 30 C56 4,30 10,46 30 Z" fill="#ffffff"/>
+          <path d="M73 30 C90 4,116 10,100 30 Z" fill="#ffffff"/>
+          <circle cx="73" cy="30" r="6.5" fill="#c7353b"/>
         </svg>
       </button>
     </div>
@@ -472,97 +363,39 @@ button.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,18,18
   <div class="footer">FEITO COM CARINHO · PARA CARLA</div>
 </main>
 
-<!-- Modal com o envelope estilo vídeo -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Presente para Carla" onclick="backdropClose(event)">
   <div class="modal-inner">
     <div class="modal-caption" id="caption">Seu presente está aqui. Toque no envelope para abrir 💌</div>
-
     <div class="envelope" id="envelope" onclick="openEnvelope()">
       <div class="envelope-inside"></div>
-      <div class="envelope-front"></div>
-      <div class="envelope-bottom">
-        <span class="envelope-name">Para Carla</span>
-      </div>
+      <div class="envelope-sides"></div>
+      <div class="envelope-bottom"><span class="envelope-name">Para Carla</span></div>
       <div class="flap"></div>
       <div class="wax-seal">★</div>
     </div>
-
     <article class="letter-card" id="giftLetter">
-      <div class="letter-date">✦ Natal de 2026 ✦</div>
       <h3 id="giftTitle">Um carinho para você</h3>
       <p id="giftText"></p>
-      <p style="text-align:right;font-style:italic;color:#1f4332;margin-top:18px">Com carinho, Gustavo 💙</p>
+      <p style="text-align:right;font-style:italic;color:#8d6943">Com carinho, Gustavo 💙</p>
     </article>
-
-    <button class="btn close" onclick="closeGift()">VOLTAR AOS PRESENTES</button>
+    <button class="close" onclick="closeGift()">VOLTAR AOS PRESENTES</button>
   </div>
 </div>
 
 <script>
-const sky = document.getElementById('sky');
-for(let i = 0; i < 65; i++){
-  const s = document.createElement('i');
-  s.className = 'star';
-  s.style.left = Math.random()*100 + '%';
-  s.style.top = Math.random()*42 + '%';
-  s.style.setProperty('--dur', (1.2 + Math.random()*3) + 's');
-  sky.appendChild(s);
-}
-for(let i = 0; i < 34; i++){
-  const s = document.createElement('span');
-  s.className = 'snow';
-  s.textContent = '❄';
-  s.style.left = Math.random()*100 + '%';
-  s.style.opacity = .35 + Math.random()*.6;
-  s.style.fontSize = (8 + Math.random()*11) + 'px';
-  s.style.animationDuration = (7 + Math.random()*10) + 's';
-  s.style.animationDelay = (-Math.random()*15) + 's';
-  document.body.appendChild(s);
-}
-
-const gifts = [
-  {
-    title: 'Nosso primeiro Natal 💙',
-    text: 'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'
-  },
-  {
-    title: 'Sou grato por você ✨',
-    text: 'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'
-  },
-  {
-    title: 'Tudo que ainda vamos viver 🎄',
-    text: 'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'
-  }
+const sky=document.getElementById('sky');
+for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(1.2+Math.random()*3)+'s');sky.appendChild(s)}
+for(let i=0;i<28;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.opacity=.25+Math.random()*.65;s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(s)}
+const gifts=[
+ {title:'Nosso primeiro Natal 💙',text:'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'},
+ {title:'Sou grato por você ✨',text:'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'},
+ {title:'Tudo que ainda vamos viver 🎄',text:'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'}
 ];
-
-function openGift(n){
-  document.getElementById('modal').classList.add('show');
-  document.getElementById('envelope').classList.remove('open');
-  document.getElementById('giftLetter').classList.remove('show');
-  document.getElementById('caption').textContent = 'Seu presente está aqui. Toque no envelope para abrir 💌';
-  document.getElementById('giftTitle').textContent = gifts[n].title;
-  document.getElementById('giftText').textContent = gifts[n].text;
-  document.body.style.overflow = 'hidden';
-}
-
-function openEnvelope(){
-  document.getElementById('envelope').classList.add('open');
-  document.getElementById('caption').textContent = 'Uma cartinha especial para você...';
-  setTimeout(() => document.getElementById('giftLetter').classList.add('show'), 550);
-}
-
-function closeGift(){
-  document.getElementById('modal').classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-function backdropClose(e){
-  if(e.target.id === 'modal') closeGift();
-}
-
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') closeGift();
-});
+function openGift(n){document.getElementById('modal').classList.add('show');document.getElementById('envelope').classList.remove('open');document.getElementById('giftLetter').classList.remove('show');document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope para abrir 💌';document.getElementById('giftTitle').textContent=gifts[n].title;document.getElementById('giftText').textContent=gifts[n].text;document.body.style.overflow='hidden'}
+function openEnvelope(){document.getElementById('envelope').classList.add('open');document.getElementById('caption').textContent='Uma cartinha especial para você...';setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550)}
+function closeGift(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+function backdropClose(e){if(e.target.id==='modal')closeGift()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
 </script>
 </body>
 </html>
