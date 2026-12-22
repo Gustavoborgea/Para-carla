@@ -3,76 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d25">
-<title>Uma carta para Carla</title>
+<meta name="theme-color" content="#071126">
+<title>Para Carla 💙</title>
 <style>
-:root{--night:#080d25;--blue:#101b43;--gold:#ffe6a0;--paper:#fff9ec;--ink:#443b36}
+:root{--night:#071126;--blue:#10254c;--gold:#ffe7a3;--cream:#fff8e9;--ink:#493c36}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 20%,#263b79 0,#111b43 36%,#080d25 78%);overflow-x:hidden}
-.stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 70% 18%,#ffe8ad 50%,transparent 60%),radial-gradient(1px 1px at 85% 62%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 40% 78%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 12% 80%,#ffe8ad 50%,transparent 60%);background-size:260px 230px;opacity:.7;animation:twinkle 5s ease-in-out infinite alternate}
-.stars:before{transform:translate(80px,45px);opacity:.55}.stars:after{transform:translate(-60px,90px);opacity:.35}
-@keyframes twinkle{to{opacity:.3}}
-main{position:relative;z-index:1;width:min(100% - 30px,520px);margin:auto;padding:42px 0 55px;text-align:center}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#d9c78f}
-h1{font-size:clamp(29px,8vw,43px);font-weight:normal;margin:14px 0 8px;color:#fff2ce}
-.subtitle{font:13px Arial,sans-serif;color:#c6cce4;letter-spacing:1px}
-.star{font-size:45px;color:var(--gold);margin:34px 0 8px;text-shadow:0 0 20px #ffe6a0;animation:glow 2.5s infinite alternate}
-@keyframes glow{to{transform:scale(1.12);text-shadow:0 0 32px #ffe6a0}}
-.tree{font-size:clamp(105px,30vw,150px);line-height:1.15;margin:3px 0 0;filter:drop-shadow(0 8px 18px #0008);animation:sway 4s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(1deg)}}
-.gifts{font-size:25px;margin-top:-3px}
-button{border:1px solid #e8d49a;background:linear-gradient(135deg,#f6e4b7,#d9bd7c);color:#182044;padding:15px 25px;border-radius:30px;font: bold 12px Arial,sans-serif;letter-spacing:1.5px;cursor:pointer;box-shadow:0 8px 25px #0005;margin-top:28px;transition:transform .2s}
-button:active{transform:scale(.97)}
-.hint{font:12px Arial,sans-serif;color:#c3c9df;margin-top:13px}
-.letter-wrap{display:none;margin:35px auto 0;animation:appear .8s ease both}
-.letter-wrap.open{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.paper{position:relative;background:var(--paper);color:var(--ink);padding:30px 24px 27px;border-radius:3px;box-shadow:0 18px 45px #0008;text-align:left;line-height:1.8}
-.paper:before{content:"";position:absolute;inset:9px;border:1px solid #d8cbb6;pointer-events:none}
-.paper h2{text-align:center;font-size:25px;font-weight:normal;color:#8c6748;margin:7px 0 19px}
-.paper p{font-size:15px;margin:0 0 14px}
-.paper .sign{text-align:right;margin-top:24px;font-style:italic;color:#8c6748}
-.seal{text-align:center;font-size:24px;margin-top:15px}
-.footer{font:11px Arial,sans-serif;color:#9da8cc;margin-top:35px;letter-spacing:1px}
-.hidden{display:none}
-@media(min-width:600px){main{padding-top:55px}.paper{padding:38px 42px}}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 10%,#263d73 0,#10244b 36%,#071126 78%);overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d5;box-shadow:0 0 9px 2px #fff5c2;animation:twinkle var(--dur) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.18;transform:scale(.65)}to{opacity:1;transform:scale(1.35)}}
+.snow{position:fixed;top:-12px;z-index:5;color:#fff;pointer-events:none;text-shadow:0 0 7px #fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:1;width:min(100% - 28px,650px);margin:auto;padding:38px 0 70px;text-align:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e2d3a6}
+h1{font-size:clamp(36px,9vw,58px);font-weight:normal;color:#fff0c8;margin:12px 0 7px;text-shadow:0 0 24px #ffe6a455}
+.sub{font:13px Arial,sans-serif;letter-spacing:1px;color:#cbd5ee}
+.intro{margin:32px auto 0;max-width:540px;padding:30px 24px 26px;border:1px solid #d8c58b88;border-radius:8px;background:linear-gradient(145deg,#fff9ec,#f0e1c4);color:var(--ink);box-shadow:0 18px 55px #0008;position:relative;animation:float 4s ease-in-out infinite}
+.intro:before{content:"✦";position:absolute;top:-17px;left:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#f5e5b8;color:#9d7841;display:grid;place-items:center;font-size:18px;box-shadow:0 0 20px #ffe6a0}
+@keyframes float{50%{transform:translateY(-7px)}}
+.intro h2{font-size:27px;font-weight:normal;color:#8d6943;margin:5px 0 18px}
+.intro p{font-size:16px;line-height:1.85;text-align:left;margin:0 0 12px}
+.signature{text-align:right!important;font-style:italic;color:#8d6943;margin-top:20px!important}
+button{font: bold 12px Arial,sans-serif;letter-spacing:1.3px;border:1px solid #f4dda0;border-radius:30px;padding:15px 22px;background:linear-gradient(135deg,#ffefc6,#d8b96f);color:#152348;cursor:pointer;box-shadow:0 8px 24px #0005;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
+.continue{margin-top:25px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #ffe6a01b,0 8px 24px #0005}}
+.down{display:block;margin:30px auto 0;color:#e8d9a9;font:12px Arial,sans-serif;letter-spacing:2px;animation:bob 1.5s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+#christmas{padding-top:82px;min-height:100vh;scroll-margin-top:15px}
+.section-title{font-size:clamp(28px,7vw,40px);font-weight:normal;color:#ffedc1;margin:0 0 8px}
+.section-sub{font:13px Arial,sans-serif;color:#c8d1e8}
+.tree-scene{position:relative;margin:22px auto 0;width:min(100%,510px);padding-bottom:12px}
+.tree-glow{position:absolute;width:85%;height:65%;left:7.5%;top:20%;background:#47c58d33;filter:blur(40px);border-radius:50%;animation:glow 3s infinite alternate}
+@keyframes glow{to{opacity:.45;transform:scale(1.12)}}
+.tree{position:relative;font-size:clamp(180px,53vw,310px);line-height:1.08;filter:drop-shadow(0 14px 18px #0008);animation:sway 5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.tree-star{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);font-size:40px;color:#ffe99e;text-shadow:0 0 10px #fff2b5,0 0 30px #ffe49a;animation:starPulse 1.7s infinite alternate}
+@keyframes starPulse{to{transform:translateX(-50%) scale(1.3);filter:brightness(1.5)}}
+.orb{position:absolute;border-radius:50%;width:12px;height:12px;background:#ffdc79;box-shadow:0 0 13px 4px #ffe9a6;animation:blink 1.4s infinite alternate}
+.orb:nth-child(2){top:35%;left:30%}.orb:nth-child(3){top:48%;right:29%;background:#ff8190;box-shadow:0 0 13px 4px #ff8190;animation-delay:.5s}.orb:nth-child(4){top:66%;left:39%;background:#8bd8ff;box-shadow:0 0 13px 4px #8bd8ff;animation-delay:.8s}.orb:nth-child(5){top:72%;right:37%;animation-delay:.3s}
+@keyframes blink{to{opacity:.25;transform:scale(.55)}}
+.gifts-title{margin:4px 0 8px;color:#ffedc1;font-size:22px;font-weight:normal}
+.gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
+.gifts{display:flex;justify-content:center;align-items:end;gap:18px;flex-wrap:wrap}
+.gift{position:relative;border:0;background:none;padding:0;box-shadow:none;font-size:66px;line-height:1;animation:giftFloat 2.8s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0008)}
+.gift:nth-child(2){animation-delay:.4s}.gift:nth-child(3){animation-delay:.8s}
+.gift:hover{box-shadow:none;transform:translateY(-10px) rotate(-4deg) scale(1.1)}
+@keyframes giftFloat{50%{transform:translateY(-9px)}}
+.footer{margin-top:52px;color:#aab6d6;font:10px Arial,sans-serif;letter-spacing:2px}
+.modal{position:fixed;inset:0;z-index:10;background:#030817dc;display:none;place-items:center;padding:20px;backdrop-filter:blur(7px)}
+.modal.show{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-inner{width:min(100%,430px);text-align:center}
+.envelope{position:relative;width:min(82vw,330px);height:210px;margin:0 auto 22px;background:#e8d2a9;border-radius:5px;box-shadow:0 18px 50px #0009;cursor:pointer;perspective:700px}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#d1b98c 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49%,#d1b98c 50%) right/50% 100% no-repeat}
+.flap{position:absolute;z-index:2;top:0;left:0;width:100%;height:58%;background:#f5e4c3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;filter:drop-shadow(0 3px 2px #9b8057)}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope-heart{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);font-size:34px;transition:opacity .3s}
+.envelope.open .envelope-heart{opacity:0}
+.letter-card{display:none;background:#fff8e9;color:#493c36;text-align:left;padding:27px 25px;border-radius:5px;box-shadow:0 15px 45px #0009;line-height:1.8;animation:letterUp .8s both}
+.letter-card.show{display:block}
+@keyframes letterUp{from{opacity:0;transform:translateY(35px) scale(.95)}to{opacity:1;transform:none}}
+.letter-card h3{text-align:center;font-weight:normal;color:#8d6943;font-size:24px;margin:0 0 15px}
+.letter-card p{font-size:15px;margin:0 0 12px}
+.close{margin-top:18px}
+.modal-caption{color:#e6dfcc;font:12px Arial,sans-serif;margin-bottom:12px}
+@media(min-width:600px){main{padding-top:50px}.intro{padding:36px 42px}.tree{font-size:310px}}
 </style>
 </head>
 <body>
-<div class="stars"></div>
+<div id="sky"></div>
 <main>
-  <div class="eyebrow">Uma surpresa feita com carinho</div>
-  <h1>Para Carla</h1>
-  <div class="subtitle">um pequeno presente em forma de carta</div>
-  <div class="star">✦</div>
-  <div class="tree" aria-label="Árvore de Natal">🎄</div>
-  <div class="gifts">🎁 🎁 🎁</div>
-  <button id="openBtn" type="button">ABRIR MINHA CARTA</button>
-  <div class="hint" id="hint">Toque no botão para descobrir sua surpresa.</div>
+  <div class="kicker">Uma surpresa feita com carinho</div>
+  <h1>Para Carla 💙</h1>
+  <div class="sub">Preparei um cantinho especial só para você</div>
 
-  <section class="letter-wrap" id="letter" aria-live="polite">
-    <article class="paper">
-      <h2>Minha querida Carla,</h2>
-      <p>Eu queria te entregar algo especial, mesmo que seja por uma tela. Então preparei esta pequena carta para lembrar o quanto você é importante para mim.</p>
-      <p>Que nunca faltem motivos para sorrir, sonhos para realizar e carinho para aquecer os nossos dias. Mesmo quando a distância existir, quero que você saiba que meu carinho por você continua aqui.</p>
-      <p>Obrigado por fazer parte da minha vida e por construir comigo tantas lembranças. Espero que essa surpresa deixe seu dia um pouquinho mais bonito.</p>
-      <p>Que a vida ainda nos reserve muitos momentos felizes, planos realizados e abraços que um dia não precisem atravessar nenhuma distância.</p>
-      <p class="sign">Com carinho,<br>Gustavo 💙</p>
-      <div class="seal">✧ ❄ ✧</div>
-    </article>
+  <section class="intro">
+    <h2>Uma coisa que quero te dizer...</h2>
+    <p>Carla, você é uma pessoa muito especial para mim. Sua presença faz diferença nos meus dias, e eu sou feliz por ter você fazendo parte da minha história.</p>
+    <p>Preparei essa surpresa com carinho, pensando em você. Espero que, ao abrir cada presente, sinta um pouquinho de todo o amor e cuidado que coloquei aqui.</p>
+    <p class="signature">Com carinho, Gustavo 💙</p>
   </section>
-  <div class="footer">FEITO ESPECIALMENTE PARA VOCÊ · CARLA</div>
+  <button class="continue" onclick="document.getElementById('christmas').scrollIntoView({behavior:'smooth'})">VER A SURPRESA DE NATAL ↓</button>
+  <span class="down">ROLE A PÁGINA PARA CONTINUAR</span>
+
+  <section id="christmas">
+    <h2 class="section-title">Um Natal especial para você</h2>
+    <p class="section-sub">A árvore está cheia de surpresas. Escolha um presente! ✨</p>
+    <div class="tree-scene">
+      <div class="tree-glow"></div>
+      <div class="tree-star">★</div>
+      <div class="tree" aria-label="Árvore de Natal">🎄</div>
+      <span class="orb"></span><span class="orb"></span><span class="orb"></span><span class="orb"></span>
+    </div>
+    <h3 class="gifts-title">Seus presentinhos</h3>
+    <p class="gifts-hint">Toque em cada um para abrir uma surpresa 💌</p>
+    <div class="gifts">
+      <button class="gift" aria-label="Abrir presente um" onclick="openGift(0)">🎁</button>
+      <button class="gift" aria-label="Abrir presente dois" onclick="openGift(1)">🎁</button>
+      <button class="gift" aria-label="Abrir presente três" onclick="openGift(2)">🎁</button>
+    </div>
+  </section>
+  <div class="footer">FEITO COM CARINHO · PARA CARLA</div>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Presente para Carla" onclick="backdropClose(event)">
+  <div class="modal-inner">
+    <div class="modal-caption" id="caption">Seu presente está aqui. Toque no envelope 💌</div>
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="flap"></div><div class="envelope-heart">💙</div>
+    </div>
+    <article class="letter-card" id="giftLetter">
+      <h3 id="giftTitle">Um carinho para você</h3>
+      <p id="giftText"></p>
+      <p style="text-align:right;font-style:italic;color:#8d6943">Com carinho, Gustavo 💙</p>
+    </article>
+    <button class="close" onclick="closeGift()">VOLTAR AOS PRESENTES</button>
+  </div>
+</div>
 <script>
-const btn=document.getElementById('openBtn');
-const letter=document.getElementById('letter');
-const hint=document.getElementById('hint');
-btn.addEventListener('click',()=>{
-  const opened=letter.classList.toggle('open');
-  btn.textContent=opened?'FECHAR CARTA':'ABRIR MINHA CARTA';
-  hint.textContent=opened?'Uma mensagem feita especialmente para você.':'Toque no botão para descobrir sua surpresa.';
-  if(opened) letter.scrollIntoView({behavior:'smooth',block:'center'});
-});
+const sky=document.getElementById('sky');
+for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(1.2+Math.random()*3)+'s');sky.appendChild(s)}
+for(let i=0;i<28;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.opacity=.25+Math.random()*.65;s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(s)}
+const gifts=[
+ {title:'Um lembrete 💙',text:'Nunca se esqueça do quanto você é importante. Você merece coisas lindas, dias leves e muitos motivos para sorrir.'},
+ {title:'Um desejo ✨',text:'Que seus sonhos encontrem caminhos para acontecer e que a felicidade esteja presente até nas pequenas coisas do dia a dia.'},
+ {title:'Meu carinho 🎄',text:'Este presente não cabe em uma caixa: é todo o carinho que tenho por você. Obrigado por fazer parte da minha vida, Carla.'}
+];
+let selected=0;
+function openGift(n){selected=n;document.getElementById('modal').classList.add('show');document.getElementById('envelope').classList.remove('open');document.getElementById('giftLetter').classList.remove('show');document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope 💌';document.getElementById('giftTitle').textContent=gifts[n].title;document.getElementById('giftText').textContent=gifts[n].text;document.body.style.overflow='hidden'}
+function openEnvelope(){document.getElementById('envelope').classList.add('open');document.getElementById('caption').textContent='Uma cartinha especial para você...';setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550)}
+function closeGift(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+function backdropClose(e){if(e.target.id==='modal')closeGift()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
 </script>
 </body>
 </html>
