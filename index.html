@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Para Carla 💙 · Surpresa de Natal">
 <meta property="og:description" content="Preparei uma árvore cheia de presentes e cartinhas especiais para você.">
-<meta property="og:url" content="https://gustavoborgea.github.io/">
+<meta property="og:url" content="https://gustavoborgea.github.io/Para-carla/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Para Carla 💙 · Surpresa de Natal">
 <meta name="twitter:description" content="Preparei uma árvore cheia de presentes e cartinhas especiais para você.">
@@ -444,21 +444,21 @@ button.ghost-reset{
 
         <g class="photo-orb" id="orb0" role="button" tabindex="0" aria-label="Abrir memória 1 na árvore" onclick="openPhotoOrb(0)">
           <circle cx="192" cy="222" r="24" fill="url(#orbFallback)"/>
-          <image id="orbImg0" href="./fotos/foto1.jpg" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
+          <image id="orbImg0" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
           <circle class="photo-orb-ring" cx="192" cy="222" r="24"/>
           <text class="photo-orb-badge" x="192" y="256">Foto 1</text>
         </g>
 
         <g class="photo-orb" id="orb1" role="button" tabindex="0" aria-label="Abrir memória 2 na árvore" onclick="openPhotoOrb(1)">
           <circle cx="326" cy="226" r="24" fill="url(#orbFallback)"/>
-          <image id="orbImg1" href="./fotos/foto2.jpg" x="300" y="200" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip1)"/>
+          <image id="orbImg1" x="300" y="200" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip1)"/>
           <circle class="photo-orb-ring" cx="326" cy="226" r="24"/>
           <text class="photo-orb-badge" x="326" y="260">Foto 2</text>
         </g>
 
         <g class="photo-orb" id="orb2" role="button" tabindex="0" aria-label="Abrir memória 3 na árvore" onclick="openPhotoOrb(2)">
           <circle cx="260" cy="332" r="26" fill="url(#orbFallback)"/>
-          <image id="orbImg2" href="./fotos/foto3.jpg" x="232" y="304" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip2)"/>
+          <image id="orbImg2" x="232" y="304" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip2)"/>
           <circle class="photo-orb-ring" cx="260" cy="332" r="26"/>
           <text class="photo-orb-badge" x="260" y="369">Foto 3</text>
         </g>
@@ -609,21 +609,67 @@ button.ghost-reset{
 const WA_PHONE = '5511961388989';
 const STORAGE_KEY = 'carla_natal_lidos_v2';
 
+// Cole aqui os nomes exatos dos ficheiros que estão na raiz do repositório Para-carla
+const PHOTO_NAMES = [
+  'IMG-20261217-WA0011.jpg',
+  'Screenshot_20251211_1.png',
+  'Screenshot_20261217_1.png'
+];
+
+function buildCandidates(name){
+  const clean = name.replace(/^\.\//, '');
+  const base = clean.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+  const exts = ['jpg', 'jpeg', 'png', 'webp'];
+  const list = [`./${clean}`];
+  exts.forEach(ext => {
+    const candidate = `./${base}.${ext}`;
+    if(!list.includes(candidate)) list.push(candidate);
+  });
+  return list;
+}
+
+function loadImageWithFallback(index, onResolved){
+  const candidates = buildCandidates(PHOTO_NAMES[index]);
+  let i = 0;
+  function tryNext(){
+    if(i >= candidates.length){
+      onResolved(null);
+      return;
+    }
+    const url = candidates[i++];
+    const probe = new Image();
+    probe.onload = () => onResolved(url);
+    probe.onerror = tryNext;
+    probe.src = url;
+  }
+  tryNext();
+}
+
+const resolvedPhotos = [null, null, null];
+[0, 1, 2].forEach(idx => {
+  loadImageWithFallback(idx, url => {
+    if(!url) return;
+    resolvedPhotos[idx] = url;
+    const svgImg = document.getElementById('orbImg' + idx);
+    if(svgImg) svgImg.setAttribute('href', url);
+  });
+});
+
 const PHOTO_ORBS = [
   {
-    src: './fotos/foto1.jpg',
+    index: 0,
     cx: 192, cy: 222, r: 24,
     title: 'Nosso começo 💙',
     text: 'Essa bolinha guarda um pedaço do nosso começo. Cada sorriso seu faz este Natal ter outro brilho.'
   },
   {
-    src: './fotos/foto2.jpg',
+    index: 1,
     cx: 326, cy: 226, r: 24,
     title: 'Detalhes que eu amo ✨',
     text: 'Amo os nossos momentos simples, as conversas e o jeito único que você tem de tornar tudo mais leve.'
   },
   {
-    src: './fotos/foto3.jpg',
+    index: 2,
     cx: 260, cy: 332, r: 26,
     title: 'Para sempre na árvore 🎄',
     text: 'Que esta memória seja só uma entre centenas de outras que ainda vamos construir juntos.'
@@ -632,17 +678,17 @@ const PHOTO_ORBS = [
 
 const gifts = [
   {
-    photo: './fotos/foto1.jpg',
+    photoIndex: 0,
     title: 'Nosso primeiro Natal 💙',
     text: 'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'
   },
   {
-    photo: './fotos/foto2.jpg',
+    photoIndex: 1,
     title: 'Sou grato por você ✨',
     text: 'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'
   },
   {
-    photo: './fotos/foto3.jpg',
+    photoIndex: 2,
     title: 'Tudo que ainda vamos viver 🎄',
     text: 'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'
   }
@@ -763,6 +809,7 @@ function getOrbScreenRect(index){
 }
 
 function flyPhotoToLetter(src, fromRect, onDone){
+  if(!src){if(onDone)onDone();return;}
   const fly=document.createElement('img');
   fly.src=src;
   fly.className='photo-fly';
@@ -798,6 +845,7 @@ function openPhotoOrb(idx){
   modalMode='orb';
   pendingFinaleAfterClose=false;
   const orb=PHOTO_ORBS[idx];
+  const src=resolvedPhotos[idx];
   const fromRect=getOrbScreenRect(idx);
   playChime([523.25,659.25,783.99]);
 
@@ -809,6 +857,7 @@ function openPhotoOrb(idx){
   modal.classList.add('show');
   envelope.style.display='none';
   letter.classList.remove('show');
+  photo.classList.remove('show');
   document.getElementById('caption').textContent='Descendo da bolinha da árvore para a memória... ✨';
   document.getElementById('giftTitle').textContent=orb.title;
   document.getElementById('giftText').textContent=orb.text;
@@ -820,11 +869,13 @@ function openPhotoOrb(idx){
   document.getElementById('giftReadAt').textContent=`Memória vista às ${readTimes[key]}`;
   document.body.style.overflow='hidden';
 
-  flyPhotoToLetter(orb.src, fromRect, ()=>{
+  flyPhotoToLetter(src, fromRect, ()=>{
     if(modalMode!=='orb' || !modal.classList.contains('show')) return;
-    photo.src=orb.src;
-    photo.classList.add('show');
-    photo.onerror=()=>photo.classList.remove('show');
+    if(src){
+      photo.src=src;
+      photo.classList.add('show');
+      photo.onerror=()=>photo.classList.remove('show');
+    }
     letter.classList.add('show');
     document.getElementById('caption').textContent='Memória da árvore aberta 📷';
   });
@@ -871,7 +922,7 @@ function openEnvelope(){
   }
 
   const photo=document.getElementById('letterPhoto');
-  const src=gifts[currentGift].photo;
+  const src=resolvedPhotos[gifts[currentGift].photoIndex];
   if(src){
     photo.src=src;
     photo.classList.add('show');
@@ -1027,4 +1078,3 @@ function startFireworks(){
 </script>
 </body>
 </html>
-
