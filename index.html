@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -117,8 +116,8 @@ button.secondary{
 .tree-stage{
   position:relative;width:min(100%,520px);margin:14px auto 0;padding:14px 12px 18px;
   border-radius:22px;
-  background:linear-gradient(180deg,#4c668d 0%,#8ea6c7 52%,#dce6f2 82%,#f5f8fc 100%);
-  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.25);
+  background:radial-gradient(circle at 50% 24%,rgba(255,232,163,.22),transparent 42%),linear-gradient(180deg,#3d567d 0%,#7f99bc 50%,#dce6f2 82%,#f5f8fc 100%);
+  box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.28);
   overflow:hidden;
 }
 .tree-stage:after{
@@ -126,21 +125,21 @@ button.secondary{
   background:radial-gradient(ellipse at 50% 35%,#ffffff 58%,#dce6f2 100%);
   border-radius:50%;z-index:1;
 }
-.tree-svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(10,20,38,.35))}
+.tree-svg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 16px 20px rgba(10,20,38,.38))}
 .star-pulse{transform-origin:260px 62px;animation:starPulse 2.2s ease-in-out infinite alternate}
-@keyframes starPulse{from{transform:scale(.96);filter:drop-shadow(0 0 8px #ffe99e)}to{transform:scale(1.08);filter:drop-shadow(0 0 22px #ffd859)}}
+@keyframes starPulse{from{transform:scale(.96);filter:drop-shadow(0 0 8px #ffe99e)}to{transform:scale(1.1);filter:drop-shadow(0 0 24px #ffd859)}}
 .bulb{animation:bulbBlink 1.5s ease-in-out infinite alternate}
 .bulb.b2{animation-delay:.35s}.bulb.b3{animation-delay:.7s}.bulb.b4{animation-delay:1.05s}
-@keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.22)}}
+@keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.25)}}
 
 .gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
 .gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
-.gifts{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:-46px}
+.gifts{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:-46px}
 .gift-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .gift-btn{
   position:relative;border:0;background:none;padding:0;box-shadow:none;cursor:pointer;
   animation:giftFloat 3s ease-in-out infinite;
-  filter:drop-shadow(0 14px 16px rgba(6,15,35,.48));transition:transform .28s ease,opacity .3s ease;
+  filter:drop-shadow(0 16px 18px rgba(6,15,35,.52));transition:transform .28s ease,opacity .3s ease;
 }
 .gift-wrap:nth-child(2) .gift-btn{animation-delay:.45s}
 .gift-wrap:nth-child(3) .gift-btn{animation-delay:.9s}
@@ -149,7 +148,7 @@ button.secondary{
   content:"✓";position:absolute;top:2px;right:8px;width:28px;height:28px;border-radius:50%;
   background:#228b5b;color:#fff;font:bold 15px/28px Arial,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.35);
 }
-.gift-btn svg{display:block;width:clamp(112px,29vw,156px);height:auto}
+.gift-btn svg{display:block;width:clamp(116px,29vw,160px);height:auto}
 @keyframes giftFloat{50%{transform:translateY(-7px)}}
 .read-stamp{
   font:bold 10px Arial,sans-serif;letter-spacing:.6px;
@@ -311,73 +310,120 @@ button.secondary{
       <svg class="tree-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada">
         <defs>
           <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff4b8" stop-opacity=".95"/>
-            <stop offset="55%" stop-color="#f3c64f" stop-opacity=".35"/>
+            <stop offset="0%" stop-color="#fff8cc" stop-opacity=".98"/>
+            <stop offset="50%" stop-color="#f3c64f" stop-opacity=".42"/>
             <stop offset="100%" stop-color="#f3c64f" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff7c8"/>
-            <stop offset="55%" stop-color="#ecc04c"/>
-            <stop offset="100%" stop-color="#b97d15"/>
+            <stop offset="0%" stop-color="#fffbe0"/>
+            <stop offset="55%" stop-color="#f2c44d"/>
+            <stop offset="100%" stop-color="#a86b0d"/>
           </linearGradient>
           <linearGradient id="branchA" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4e8a4a"/>
-            <stop offset="100%" stop-color="#1b4227"/>
+            <stop offset="0%" stop-color="#5ca457"/>
+            <stop offset="55%" stop-color="#2c6434"/>
+            <stop offset="100%" stop-color="#14331d"/>
           </linearGradient>
           <linearGradient id="branchB" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3c753d"/>
-            <stop offset="100%" stop-color="#13311d"/>
+            <stop offset="0%" stop-color="#458744"/>
+            <stop offset="60%" stop-color="#214f2b"/>
+            <stop offset="100%" stop-color="#0f2817"/>
+          </linearGradient>
+          <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#d5e5f6"/>
           </linearGradient>
           <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#4b2f1d"/>
-            <stop offset="50%" stop-color="#754c32"/>
-            <stop offset="100%" stop-color="#3b2314"/>
+            <stop offset="0%" stop-color="#3e2414"/>
+            <stop offset="45%" stop-color="#7c5035"/>
+            <stop offset="100%" stop-color="#2f1a0d"/>
           </linearGradient>
+          <radialGradient id="ballRed" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ff8c90"/>
+            <stop offset="45%" stop-color="#c9242b"/>
+            <stop offset="100%" stop-color="#690b10"/>
+          </radialGradient>
+          <radialGradient id="ballGold" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#fff4bd"/>
+            <stop offset="50%" stop-color="#e8b849"/>
+            <stop offset="100%" stop-color="#8b5a0b"/>
+          </radialGradient>
+          <radialGradient id="ballBlue" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#b9dcff"/>
+            <stop offset="50%" stop-color="#4d82b3"/>
+            <stop offset="100%" stop-color="#1f3e61"/>
+          </radialGradient>
+          <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ffe0e5"/>
+            <stop offset="55%" stop-color="#e39ba6"/>
+            <stop offset="100%" stop-color="#8e4e59"/>
+          </radialGradient>
         </defs>
-        <g fill="#6d899d" opacity=".45">
+
+        <ellipse cx="260" cy="482" rx="185" ry="20" fill="#9fb6cf" opacity=".45"/>
+        <g fill="#6d899d" opacity=".42">
           <polygon points="75,330 40,420 110,420"/><polygon points="120,350 92,425 148,425"/>
           <polygon points="440,330 405,420 475,420"/><polygon points="395,350 368,425 422,425"/>
         </g>
-        <circle cx="260" cy="64" r="62" fill="url(#halo)"/>
-        <rect x="234" y="425" width="52" height="68" rx="5" fill="url(#bark)"/>
+
+        <circle cx="260" cy="64" r="72" fill="url(#halo)"/>
+        <rect x="232" y="422" width="56" height="72" rx="7" fill="url(#bark)"/>
+        <path d="M232 436 Q260 448 288 436 L288 424 L232 424 Z" fill="#23130a" opacity=".45"/>
+
         <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
         <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
         <path d="M260 170 C218 222,155 268,112 302 C156 298,186 312,216 298 C240 312,280 312,304 298 C334 312,364 298,408 302 C365 268,302 222,260 170Z" fill="url(#branchB)"/>
         <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
-        <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#549650"/>
-        <path d="M192 164 Q260 190 328 162" fill="none" stroke="#f7e29a" stroke-width="2.6" opacity=".7"/>
-        <path d="M154 234 Q260 268 366 232" fill="none" stroke="#f7e29a" stroke-width="2.8" opacity=".7"/>
-        <path d="M122 306 Q260 346 398 304" fill="none" stroke="#f7e29a" stroke-width="3" opacity=".7"/>
-        <path d="M92 380 Q260 426 428 378" fill="none" stroke="#f7e29a" stroke-width="3.2" opacity=".7"/>
+        <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#5da658"/>
+
+        <!-- Neve acumulada nas pontas dos ramos -->
+        <path d="M260 80 Q242 112 216 132 Q240 124 260 132 Q280 124 304 132 Q278 112 260 80Z" fill="url(#snowCap)" opacity=".88"/>
+        <path d="M168 214 Q212 196 260 206 Q308 196 352 214 Q306 208 260 218 Q214 208 168 214Z" fill="url(#snowCap)" opacity=".75"/>
+        <path d="M132 288 Q196 266 260 280 Q324 266 388 288 Q324 280 260 294 Q196 280 132 288Z" fill="url(#snowCap)" opacity=".72"/>
+        <path d="M92 366 Q176 340 260 356 Q344 340 428 366 Q344 356 260 374 Q176 356 92 366Z" fill="url(#snowCap)" opacity=".75"/>
+
+        <!-- Guirlanda dourada -->
+        <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".82">
+          <path d="M192 164 Q260 192 328 162" stroke-width="3.2"/>
+          <path d="M154 234 Q260 270 366 232" stroke-width="3.4"/>
+          <path d="M122 306 Q260 348 398 304" stroke-width="3.6"/>
+          <path d="M92 380 Q260 428 428 378" stroke-width="3.8"/>
+        </g>
+
         <g class="star-pulse">
-          <polygon points="260,18 273,48 306,50 280,71 289,104 260,86 231,104 240,71 214,50 247,48" fill="url(#goldStar)" stroke="#fff7cf" stroke-width="2"/>
+          <polygon points="260,16 274,47 308,49 281,71 290,105 260,86 230,105 239,71 212,49 246,47" fill="url(#goldStar)" stroke="#fffbe0" stroke-width="2.2"/>
+          <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
         </g>
+
+        <!-- Bolas natalinas com brilho -->
         <g>
-          <circle cx="225" cy="154" r="11" fill="#b8252a"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".65"/>
-          <circle cx="294" cy="156" r="10.5" fill="#e8be59"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".7"/>
-          <circle cx="192" cy="222" r="13" fill="#4f7fa8"/><circle cx="187" cy="217" r="4" fill="#fff" opacity=".6"/>
-          <circle cx="262" cy="214" r="12" fill="#b8252a"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".6"/>
-          <circle cx="326" cy="226" r="11.5" fill="#e7a5ad"/><circle cx="322" cy="222" r="3.4" fill="#fff" opacity=".65"/>
-          <circle cx="164" cy="296" r="14" fill="#e8be59"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".65"/>
-          <circle cx="232" cy="292" r="14.5" fill="#b8252a"/><circle cx="227" cy="287" r="4.2" fill="#fff" opacity=".6"/>
-          <circle cx="298" cy="298" r="13.5" fill="#4f7fa8"/><circle cx="293" cy="293" r="4" fill="#fff" opacity=".6"/>
-          <circle cx="358" cy="304" r="12.5" fill="#b8252a"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".6"/>
-          <circle cx="134" cy="376" r="15" fill="#b8252a"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".6"/>
-          <circle cx="204" cy="372" r="14" fill="#e7a5ad"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".65"/>
-          <circle cx="274" cy="384" r="15.5" fill="#e8be59"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".7"/>
-          <circle cx="342" cy="376" r="14.5" fill="#b8252a"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".6"/>
-          <circle cx="398" cy="384" r="13.5" fill="#4f7fa8"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".6"/>
+          <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
+          <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
+          <circle cx="192" cy="222" r="13.5" fill="url(#ballBlue)"/><circle cx="187" cy="217" r="4" fill="#fff" opacity=".68"/>
+          <circle cx="262" cy="214" r="12.5" fill="url(#ballRed)"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".68"/>
+          <circle cx="326" cy="226" r="12" fill="url(#ballRose)"/><circle cx="322" cy="222" r="3.4" fill="#fff" opacity=".7"/>
+          <circle cx="164" cy="296" r="14.5" fill="url(#ballGold)"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".72"/>
+          <circle cx="232" cy="292" r="15" fill="url(#ballRed)"/><circle cx="227" cy="287" r="4.2" fill="#fff" opacity=".68"/>
+          <circle cx="298" cy="298" r="14" fill="url(#ballBlue)"/><circle cx="293" cy="293" r="4" fill="#fff" opacity=".68"/>
+          <circle cx="358" cy="304" r="13" fill="url(#ballRed)"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".68"/>
+          <circle cx="134" cy="376" r="15.5" fill="url(#ballRed)"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".68"/>
+          <circle cx="204" cy="372" r="14.5" fill="url(#ballRose)"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".7"/>
+          <circle cx="274" cy="384" r="16" fill="url(#ballGold)"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".75"/>
+          <circle cx="342" cy="376" r="15" fill="url(#ballRed)"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".68"/>
+          <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
         </g>
-        <g fill="#fff2b2">
-          <circle class="bulb" cx="245" cy="134" r="4.5"/><circle class="bulb b2" cx="278" cy="142" r="4"/>
-          <circle class="bulb b3" cx="208" cy="176" r="5"/><circle class="bulb b4" cx="314" cy="174" r="4.8"/>
-          <circle class="bulb b2" cx="174" cy="248" r="5.2"/><circle class="bulb" cx="236" cy="256" r="4.8"/>
-          <circle class="bulb b3" cx="294" cy="252" r="5"/><circle class="bulb b4" cx="352" cy="246" r="4.6"/>
-          <circle class="bulb" cx="144" cy="326" r="5.2"/><circle class="bulb b3" cx="210" cy="336" r="5"/>
-          <circle class="bulb b2" cx="272" cy="342" r="5.4"/><circle class="bulb b4" cx="332" cy="334" r="5"/>
-          <circle class="bulb" cx="384" cy="324" r="4.8"/><circle class="bulb b2" cx="112" cy="402" r="5.4"/>
-          <circle class="bulb b4" cx="182" cy="410" r="5.2"/><circle class="bulb b3" cx="250" cy="418" r="5.6"/>
-          <circle class="bulb" cx="318" cy="412" r="5.2"/><circle class="bulb b2" cx="388" cy="404" r="5.2"/>
+
+        <!-- Luzes pisca-pisca -->
+        <g fill="#fff4be">
+          <circle class="bulb" cx="245" cy="134" r="4.8"/><circle class="bulb b2" cx="278" cy="142" r="4.3"/>
+          <circle class="bulb b3" cx="208" cy="176" r="5.2"/><circle class="bulb b4" cx="314" cy="174" r="5"/>
+          <circle class="bulb b2" cx="174" cy="248" r="5.5"/><circle class="bulb" cx="236" cy="256" r="5"/>
+          <circle class="bulb b3" cx="294" cy="252" r="5.2"/><circle class="bulb b4" cx="352" cy="246" r="4.9"/>
+          <circle class="bulb" cx="144" cy="326" r="5.5"/><circle class="bulb b3" cx="210" cy="336" r="5.2"/>
+          <circle class="bulb b2" cx="272" cy="342" r="5.6"/><circle class="bulb b4" cx="332" cy="334" r="5.2"/>
+          <circle class="bulb" cx="384" cy="324" r="5"/><circle class="bulb b2" cx="112" cy="402" r="5.6"/>
+          <circle class="bulb b4" cx="182" cy="410" r="5.4"/><circle class="bulb b3" cx="250" cy="418" r="5.8"/>
+          <circle class="bulb" cx="318" cy="412" r="5.4"/><circle class="bulb b2" cx="388" cy="404" r="5.4"/>
         </g>
       </svg>
     </div>
@@ -388,13 +434,23 @@ button.secondary{
     <div class="gifts">
       <div class="gift-wrap">
         <button class="gift-btn" id="giftBtn0" aria-label="Abrir presente um" onclick="openGift(0)">
-          <svg viewBox="0 0 150 140" xmlns="http://www.w3.org/2000/svg">
-            <rect x="16" y="46" width="118" height="84" rx="6" fill="#a82429"/>
-            <rect x="10" y="32" width="130" height="22" rx="4" fill="#c7353b"/>
-            <rect x="68" y="32" width="14" height="98" fill="#f7ebd2"/>
-            <path d="M75 32 C56 4,26 10,44 32 Z" fill="#f7ebd2"/>
-            <path d="M75 32 C94 4,124 10,106 32 Z" fill="#f7ebd2"/>
-            <circle cx="75" cy="32" r="7" fill="#e8be59"/>
+          <svg viewBox="0 0 156 146" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c9363d"/><stop offset="100%" stop-color="#7c1419"/>
+              </linearGradient>
+              <linearGradient id="ribbonCream" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff8e8"/><stop offset="100%" stop-color="#e5cf9f"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="78" cy="136" rx="54" ry="8" fill="#071126" opacity=".35"/>
+            <rect x="18" y="50" width="120" height="84" rx="8" fill="url(#boxRed)"/>
+            <rect x="11" y="34" width="134" height="24" rx="6" fill="#d94148"/>
+            <rect x="70" y="34" width="16" height="100" fill="url(#ribbonCream)"/>
+            <rect x="18" y="50" width="120" height="8" fill="#000" opacity=".16"/>
+            <path d="M78 34 C56 3,22 10,45 34 Z" fill="url(#ribbonCream)"/>
+            <path d="M78 34 C100 3,134 10,111 34 Z" fill="url(#ribbonCream)"/>
+            <circle cx="78" cy="34" r="9" fill="#f0c44d" stroke="#fff7cf" stroke-width="1.5"/>
           </svg>
         </button>
         <span class="read-stamp" id="stamp0"></span>
@@ -402,13 +458,20 @@ button.secondary{
 
       <div class="gift-wrap">
         <button class="gift-btn" id="giftBtn1" aria-label="Abrir presente dois" onclick="openGift(1)">
-          <svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="48" width="132" height="92" rx="6" fill="#6b84a3"/>
-            <rect x="8" y="32" width="144" height="24" rx="4" fill="#819bbb"/>
-            <rect x="72" y="32" width="16" height="108" fill="#a82429"/>
-            <path d="M80 32 C58 2,28 12,48 32 Z" fill="#a82429"/>
-            <path d="M80 32 C102 2,132 12,112 32 Z" fill="#a82429"/>
-            <circle cx="80" cy="32" r="7" fill="#e8be59"/>
+          <svg viewBox="0 0 166 156" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#87a4c7"/><stop offset="100%" stop-color="#435a78"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="83" cy="146" rx="58" ry="8" fill="#071126" opacity=".35"/>
+            <rect x="16" y="52" width="134" height="92" rx="8" fill="url(#boxBlue)"/>
+            <rect x="9" y="34" width="148" height="26" rx="6" fill="#9bb6d6"/>
+            <rect x="74" y="34" width="18" height="110" fill="#b82930"/>
+            <rect x="16" y="52" width="134" height="8" fill="#000" opacity=".16"/>
+            <path d="M83 34 C58 2,24 12,49 34 Z" fill="#c9363d"/>
+            <path d="M83 34 C108 2,142 12,117 34 Z" fill="#c9363d"/>
+            <circle cx="83" cy="34" r="9.5" fill="#f0c44d" stroke="#fff7cf" stroke-width="1.5"/>
           </svg>
         </button>
         <span class="read-stamp" id="stamp1"></span>
@@ -416,13 +479,20 @@ button.secondary{
 
       <div class="gift-wrap">
         <button class="gift-btn" id="giftBtn2" aria-label="Abrir presente três" onclick="openGift(2)">
-          <svg viewBox="0 0 146 134" xmlns="http://www.w3.org/2000/svg">
-            <rect x="18" y="44" width="110" height="80" rx="6" fill="#e6b2b9"/>
-            <rect x="12" y="30" width="122" height="20" rx="4" fill="#f2cbd0"/>
-            <rect x="66" y="30" width="14" height="94" fill="#ffffff"/>
-            <path d="M73 30 C56 4,30 10,46 30 Z" fill="#ffffff"/>
-            <path d="M73 30 C90 4,116 10,100 30 Z" fill="#ffffff"/>
-            <circle cx="73" cy="30" r="6.5" fill="#c7353b"/>
+          <svg viewBox="0 0 152 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxRose" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f2c4cb"/><stop offset="100%" stop-color="#b67a84"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="76" cy="130" rx="52" ry="8" fill="#071126" opacity=".35"/>
+            <rect x="20" y="48" width="112" height="80" rx="8" fill="url(#boxRose)"/>
+            <rect x="13" y="32" width="126" height="22" rx="6" fill="#fad4da"/>
+            <rect x="68" y="32" width="16" height="96" fill="#ffffff"/>
+            <rect x="20" y="48" width="112" height="8" fill="#000" opacity=".14"/>
+            <path d="M76 32 C56 3,26 10,46 32 Z" fill="#ffffff"/>
+            <path d="M76 32 C96 3,126 10,106 32 Z" fill="#ffffff"/>
+            <circle cx="76" cy="32" r="8.5" fill="#d94148" stroke="#fff5f6" stroke-width="1.5"/>
           </svg>
         </button>
         <span class="read-stamp" id="stamp2"></span>
