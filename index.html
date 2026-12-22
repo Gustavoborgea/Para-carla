@@ -132,6 +132,27 @@ button.secondary{
 .bulb.b2{animation-delay:.35s}.bulb.b3{animation-delay:.7s}.bulb.b4{animation-delay:1.05s}
 @keyframes bulbBlink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.25)}}
 
+.photo-orb{cursor:pointer;transition:transform .25s ease}
+.photo-orb:hover{transform:scale(1.06)}
+.photo-orb-ring{
+  fill:none;stroke:#ffe7a3;stroke-width:3;
+  filter:drop-shadow(0 0 8px rgba(255,231,163,.9));
+}
+.photo-orb-badge{
+  font:bold 10px Arial,sans-serif;fill:#fff8e9;text-anchor:middle;
+  paint-order:stroke;stroke:#1a0d36;stroke-width:3px;
+}
+
+.orb-strip{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:3;
+}
+.orb-chip{
+  font:bold 11px Arial,sans-serif;color:#fff2c2;background:rgba(17,12,38,.78);
+  border:1px solid rgba(255,231,163,.45);border-radius:999px;padding:6px 12px;
+  cursor:pointer;transition:transform .2s;
+}
+.orb-chip:hover{transform:translateY(-2px)}
+
 .gifts-title{margin:28px 0 6px;color:#ffedc1;font-size:24px;font-weight:normal}
 .gifts-hint{font:12px Arial,sans-serif;color:#c8d1e8;margin:0 0 18px}
 .gifts{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:-46px}
@@ -262,23 +283,36 @@ button.secondary{
 .envelope.open .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.45);pointer-events:none}
 
 .letter-card{
-  display:none;background:#fff8e9;color:#493c36;text-align:left;padding:28px 25px;border-radius:8px;
+  display:none;background:#fff8e9;color:#493c36;text-align:left;padding:22px 24px 26px;border-radius:10px;
   border:1px solid #e6c46d;box-shadow:0 0 28px rgba(180,76,255,.35),0 18px 45px #000b;
-  line-height:1.8;animation:letterUp .8s both;position:relative;overflow:hidden;
+  line-height:1.8;animation:letterUp .7s both;position:relative;overflow:hidden;
 }
 .letter-card:before{
   content:"";position:absolute;top:0;left:0;right:0;height:8px;
   background:repeating-linear-gradient(90deg,#6c1ec4 0 18px,#e5b94c 18px 36px,#2a0d4f 36px 42px);
 }
 .letter-card.show{display:block}
-@keyframes letterUp{from{opacity:0;transform:translateY(35px) scale(.95)}to{opacity:1;transform:none}}
-.letter-card h3{text-align:center;font-weight:normal;color:#6c1ec4;font-size:24px;margin:4px 0 15px}
+@keyframes letterUp{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.letter-photo{
+  display:none;width:100%;max-height:220px;object-fit:cover;border-radius:8px;
+  margin:4px 0 14px;border:2px solid #e5b94c;box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.letter-photo.show{display:block}
+.letter-card h3{text-align:center;font-weight:normal;color:#6c1ec4;font-size:24px;margin:4px 0 12px}
 .letter-read-at{
   text-align:center;font:11px Arial,sans-serif;letter-spacing:1.2px;
-  color:#6c1ec4;margin:-8px 0 14px;opacity:.85;
+  color:#6c1ec4;margin:-4px 0 14px;opacity:.85;
 }
 .letter-card p{font-size:15px;margin:0 0 12px}
 .close{margin-top:18px}
+
+/* Foto que voa da bolinha da árvore até a carta */
+.photo-fly{
+  position:fixed;z-index:35;pointer-events:none;border-radius:999px;object-fit:cover;
+  border:3px solid #ffe7a3;box-shadow:0 0 28px rgba(255,231,163,.95),0 18px 40px rgba(0,0,0,.65);
+  transition:left .72s cubic-bezier(.22,1,.36,1),top .72s cubic-bezier(.22,1,.36,1),width .72s cubic-bezier(.22,1,.36,1),height .72s cubic-bezier(.22,1,.36,1),border-radius .72s cubic-bezier(.22,1,.36,1),opacity .28s ease;
+}
+
 @media(min-width:600px){.intro{padding:36px 42px}}
 </style>
 </head>
@@ -304,10 +338,10 @@ button.secondary{
 
   <section id="christmas" class="reveal-section">
     <h2 class="section-title">Um Natal especial para você</h2>
-    <p class="section-sub">Abra os 3 presentes para liberar o final especial! ✨</p>
+    <p class="section-sub">Toque nas bolinhas-foto da árvore para descer até a carta — e abra os 3 presentes! ✨</p>
 
     <div class="tree-stage">
-      <svg class="tree-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada">
+      <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada com bolinhas de fotos">
         <defs>
           <radialGradient id="halo" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#fff8cc" stop-opacity=".98"/>
@@ -339,25 +373,21 @@ button.secondary{
             <stop offset="100%" stop-color="#2f1a0d"/>
           </linearGradient>
           <radialGradient id="ballRed" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#ff8c90"/>
-            <stop offset="45%" stop-color="#c9242b"/>
-            <stop offset="100%" stop-color="#690b10"/>
+            <stop offset="0%" stop-color="#ff8c90"/><stop offset="45%" stop-color="#c9242b"/><stop offset="100%" stop-color="#690b10"/>
           </radialGradient>
           <radialGradient id="ballGold" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#fff4bd"/>
-            <stop offset="50%" stop-color="#e8b849"/>
-            <stop offset="100%" stop-color="#8b5a0b"/>
+            <stop offset="0%" stop-color="#fff4bd"/><stop offset="50%" stop-color="#e8b849"/><stop offset="100%" stop-color="#8b5a0b"/>
           </radialGradient>
           <radialGradient id="ballBlue" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#b9dcff"/>
-            <stop offset="50%" stop-color="#4d82b3"/>
-            <stop offset="100%" stop-color="#1f3e61"/>
+            <stop offset="0%" stop-color="#b9dcff"/><stop offset="50%" stop-color="#4d82b3"/><stop offset="100%" stop-color="#1f3e61"/>
           </radialGradient>
           <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#ffe0e5"/>
-            <stop offset="55%" stop-color="#e39ba6"/>
-            <stop offset="100%" stop-color="#8e4e59"/>
+            <stop offset="0%" stop-color="#ffe0e5"/><stop offset="55%" stop-color="#e39ba6"/><stop offset="100%" stop-color="#8e4e59"/>
           </radialGradient>
+
+          <clipPath id="orbClip0"><circle cx="192" cy="222" r="24"/></clipPath>
+          <clipPath id="orbClip1"><circle cx="326" cy="226" r="24"/></clipPath>
+          <clipPath id="orbClip2"><circle cx="260" cy="332" r="26"/></clipPath>
         </defs>
 
         <ellipse cx="260" cy="482" rx="185" ry="20" fill="#9fb6cf" opacity=".45"/>
@@ -368,7 +398,6 @@ button.secondary{
 
         <circle cx="260" cy="64" r="72" fill="url(#halo)"/>
         <rect x="232" y="422" width="56" height="72" rx="7" fill="url(#bark)"/>
-        <path d="M232 436 Q260 448 288 436 L288 424 L232 424 Z" fill="#23130a" opacity=".45"/>
 
         <path d="M260 285 C205 345,120 402,56 442 C110 438,150 452,188 438 C220 454,300 454,332 438 C370 452,410 438,464 442 C400 402,315 345,260 285Z" fill="url(#branchB)"/>
         <path d="M260 225 C210 282,135 334,82 372 C132 368,168 382,202 368 C230 382,290 382,318 368 C352 382,388 368,438 372 C385 334,310 282,260 225Z" fill="url(#branchA)"/>
@@ -376,13 +405,11 @@ button.secondary{
         <path d="M260 120 C226 164,178 202,144 232 C180 228,206 240,230 228 C248 240,272 240,290 228 C314 240,340 228,376 232 C342 202,294 164,260 120Z" fill="url(#branchA)"/>
         <path d="M260 76 C238 112,208 140,184 166 C214 162,236 172,260 162 C284 172,306 162,336 166 C312 140,282 112,260 76Z" fill="#5da658"/>
 
-        <!-- Neve acumulada nas pontas dos ramos -->
         <path d="M260 80 Q242 112 216 132 Q240 124 260 132 Q280 124 304 132 Q278 112 260 80Z" fill="url(#snowCap)" opacity=".88"/>
         <path d="M168 214 Q212 196 260 206 Q308 196 352 214 Q306 208 260 218 Q214 208 168 214Z" fill="url(#snowCap)" opacity=".75"/>
         <path d="M132 288 Q196 266 260 280 Q324 266 388 288 Q324 280 260 294 Q196 280 132 288Z" fill="url(#snowCap)" opacity=".72"/>
         <path d="M92 366 Q176 340 260 356 Q344 340 428 366 Q344 356 260 374 Q176 356 92 366Z" fill="url(#snowCap)" opacity=".75"/>
 
-        <!-- Guirlanda dourada -->
         <g fill="none" stroke="#ffe7a3" stroke-linecap="round" opacity=".82">
           <path d="M192 164 Q260 192 328 162" stroke-width="3.2"/>
           <path d="M154 234 Q260 270 366 232" stroke-width="3.4"/>
@@ -395,22 +422,40 @@ button.secondary{
           <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
         </g>
 
-        <!-- Bolas natalinas com brilho -->
+        <!-- Bolas decorativas -->
         <g>
           <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
           <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
-          <circle cx="192" cy="222" r="13.5" fill="url(#ballBlue)"/><circle cx="187" cy="217" r="4" fill="#fff" opacity=".68"/>
           <circle cx="262" cy="214" r="12.5" fill="url(#ballRed)"/><circle cx="258" cy="210" r="3.6" fill="#fff" opacity=".68"/>
-          <circle cx="326" cy="226" r="12" fill="url(#ballRose)"/><circle cx="322" cy="222" r="3.4" fill="#fff" opacity=".7"/>
           <circle cx="164" cy="296" r="14.5" fill="url(#ballGold)"/><circle cx="159" cy="291" r="4.2" fill="#fff" opacity=".72"/>
-          <circle cx="232" cy="292" r="15" fill="url(#ballRed)"/><circle cx="227" cy="287" r="4.2" fill="#fff" opacity=".68"/>
-          <circle cx="298" cy="298" r="14" fill="url(#ballBlue)"/><circle cx="293" cy="293" r="4" fill="#fff" opacity=".68"/>
           <circle cx="358" cy="304" r="13" fill="url(#ballRed)"/><circle cx="354" cy="300" r="3.8" fill="#fff" opacity=".68"/>
           <circle cx="134" cy="376" r="15.5" fill="url(#ballRed)"/><circle cx="129" cy="371" r="4.4" fill="#fff" opacity=".68"/>
           <circle cx="204" cy="372" r="14.5" fill="url(#ballRose)"/><circle cx="199" cy="367" r="4" fill="#fff" opacity=".7"/>
           <circle cx="274" cy="384" r="16" fill="url(#ballGold)"/><circle cx="269" cy="379" r="4.5" fill="#fff" opacity=".75"/>
           <circle cx="342" cy="376" r="15" fill="url(#ballRed)"/><circle cx="337" cy="371" r="4.2" fill="#fff" opacity=".68"/>
           <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
+        </g>
+
+        <!-- 3 Bolinhas-foto interativas -->
+        <g class="photo-orb" id="orb0" role="button" tabindex="0" aria-label="Abrir memória 1 na árvore" onclick="openPhotoOrb(0)">
+          <circle cx="192" cy="222" r="24" fill="#3b1270"/>
+          <image id="orbImg0" href="./fotos/foto1.jpg" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
+          <circle class="photo-orb-ring" cx="192" cy="222" r="24"/>
+          <text class="photo-orb-badge" x="192" y="256">Foto 1</text>
+        </g>
+
+        <g class="photo-orb" id="orb1" role="button" tabindex="0" aria-label="Abrir memória 2 na árvore" onclick="openPhotoOrb(1)">
+          <circle cx="326" cy="226" r="24" fill="#3b1270"/>
+          <image id="orbImg1" href="./fotos/foto2.jpg" x="300" y="200" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip1)"/>
+          <circle class="photo-orb-ring" cx="326" cy="226" r="24"/>
+          <text class="photo-orb-badge" x="326" y="260">Foto 2</text>
+        </g>
+
+        <g class="photo-orb" id="orb2" role="button" tabindex="0" aria-label="Abrir memória 3 na árvore" onclick="openPhotoOrb(2)">
+          <circle cx="260" cy="332" r="26" fill="#3b1270"/>
+          <image id="orbImg2" href="./fotos/foto3.jpg" x="232" y="304" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip2)"/>
+          <circle class="photo-orb-ring" cx="260" cy="332" r="26"/>
+          <text class="photo-orb-badge" x="260" y="369">Foto 3</text>
         </g>
 
         <!-- Luzes pisca-pisca -->
@@ -426,6 +471,12 @@ button.secondary{
           <circle class="bulb" cx="318" cy="412" r="5.4"/><circle class="bulb b2" cx="388" cy="404" r="5.4"/>
         </g>
       </svg>
+
+      <div class="orb-strip">
+        <button type="button" class="orb-chip" onclick="openPhotoOrb(0)">📷 Foto 1</button>
+        <button type="button" class="orb-chip" onclick="openPhotoOrb(1)">📷 Foto 2</button>
+        <button type="button" class="orb-chip" onclick="openPhotoOrb(2)">📷 Foto 3</button>
+      </div>
     </div>
 
     <h3 class="gifts-title">Seus presentinhos</h3>
@@ -436,12 +487,8 @@ button.secondary{
         <button class="gift-btn" id="giftBtn0" aria-label="Abrir presente um" onclick="openGift(0)">
           <svg viewBox="0 0 156 146" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#c9363d"/><stop offset="100%" stop-color="#7c1419"/>
-              </linearGradient>
-              <linearGradient id="ribbonCream" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fff8e8"/><stop offset="100%" stop-color="#e5cf9f"/>
-              </linearGradient>
+              <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9363d"/><stop offset="100%" stop-color="#7c1419"/></linearGradient>
+              <linearGradient id="ribbonCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8e8"/><stop offset="100%" stop-color="#e5cf9f"/></linearGradient>
             </defs>
             <ellipse cx="78" cy="136" rx="54" ry="8" fill="#071126" opacity=".35"/>
             <rect x="18" y="50" width="120" height="84" rx="8" fill="url(#boxRed)"/>
@@ -460,9 +507,7 @@ button.secondary{
         <button class="gift-btn" id="giftBtn1" aria-label="Abrir presente dois" onclick="openGift(1)">
           <svg viewBox="0 0 166 156" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="boxBlue" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#87a4c7"/><stop offset="100%" stop-color="#435a78"/>
-              </linearGradient>
+              <linearGradient id="boxBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#87a4c7"/><stop offset="100%" stop-color="#435a78"/></linearGradient>
             </defs>
             <ellipse cx="83" cy="146" rx="58" ry="8" fill="#071126" opacity=".35"/>
             <rect x="16" y="52" width="134" height="92" rx="8" fill="url(#boxBlue)"/>
@@ -481,9 +526,7 @@ button.secondary{
         <button class="gift-btn" id="giftBtn2" aria-label="Abrir presente três" onclick="openGift(2)">
           <svg viewBox="0 0 152 140" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="boxRose" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f2c4cb"/><stop offset="100%" stop-color="#b67a84"/>
-              </linearGradient>
+              <linearGradient id="boxRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2c4cb"/><stop offset="100%" stop-color="#b67a84"/></linearGradient>
             </defs>
             <ellipse cx="76" cy="130" rx="52" ry="8" fill="#071126" opacity=".35"/>
             <rect x="20" y="48" width="112" height="80" rx="8" fill="url(#boxRose)"/>
@@ -546,6 +589,7 @@ button.secondary{
       <div class="wax-seal">✦</div>
     </div>
     <article class="letter-card" id="giftLetter">
+      <img id="letterPhoto" class="letter-photo" alt="Nossa memória de Natal">
       <h3 id="giftTitle">Um carinho para você</h3>
       <div class="letter-read-at" id="giftReadAt"></div>
       <p id="giftText"></p>
@@ -558,6 +602,45 @@ button.secondary{
 <script>
 const WA_PHONE = '5511961388989';
 const STORAGE_KEY = 'carla_natal_lidos_v1';
+
+const PHOTO_ORBS = [
+  {
+    src: './fotos/foto1.jpg',
+    cx: 192, cy: 222, r: 24,
+    title: 'Nosso começo 💙',
+    text: 'Essa bolinha guarda um pedaço do nosso começo. Cada sorriso seu faz este Natal ter outro brilho.'
+  },
+  {
+    src: './fotos/foto2.jpg',
+    cx: 326, cy: 226, r: 24,
+    title: 'Detalhes que eu amo ✨',
+    text: 'Amo os nossos momentos simples, as conversas e o jeito único que você tem de tornar tudo mais leve.'
+  },
+  {
+    src: './fotos/foto3.jpg',
+    cx: 260, cy: 332, r: 26,
+    title: 'Para sempre na árvore 🎄',
+    text: 'Que esta memória seja só uma entre centenas de outras que ainda vamos construir juntos.'
+  }
+];
+
+const gifts = [
+  {
+    photo: './fotos/foto1.jpg',
+    title: 'Nosso primeiro Natal 💙',
+    text: 'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'
+  },
+  {
+    photo: './fotos/foto2.jpg',
+    title: 'Sou grato por você ✨',
+    text: 'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'
+  },
+  {
+    photo: './fotos/foto3.jpg',
+    title: 'Tudo que ainda vamos viver 🎄',
+    text: 'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'
+  }
+];
 
 const sky=document.getElementById('sky');
 for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(1.2+Math.random()*3)+'s');sky.appendChild(s)}
@@ -601,12 +684,6 @@ function playChime(notes){
   }catch(_){}
 }
 
-const gifts=[
- {title:'Nosso primeiro Natal 💙',text:'Este vai ser o nosso primeiro Natal juntos, e isso significa muito para mim. Sinto que ele também marca um novo começo para nós, cheio de momentos que ainda vamos viver e lembranças que vamos construir. Quero que você saiba o quanto é especial para mim. Estar ao seu lado foi uma escolha muito boa, e sou feliz por ter escolhido você para fazer parte da minha vida.'},
- {title:'Sou grato por você ✨',text:'Sou muito grato por ter você na minha vida. Amo tudo em você: sua voz, seu jeito, seus gostos e cada detalhe que faz você ser quem é. Quero que saiba que pode contar comigo. Vou estar ao seu lado, nos dias bons e nos difíceis, e sempre que precisar de mim. Você não precisa enfrentar tudo sozinha.'},
- {title:'Tudo que ainda vamos viver 🎄',text:'Desejo que o nosso Natal e o nosso relacionamento sejam sempre abençoados. Que a gente cresça junto, amadureça, conquiste muitas coisas e tenha muitos motivos para celebrar. Que nunca faltem carinho, cuidado, compreensão e vontade de continuar construindo nossa história. Quero viver muitas conquistas ao seu lado e abrir espaço para tantos outros Natais juntos.'}
-];
-
 let readTimes={};
 try{readTimes=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');}catch(_){}
 
@@ -648,11 +725,98 @@ function reopenGifts(){
   document.getElementById('christmas').scrollIntoView({behavior:'smooth'});
 }
 
+function getOrbScreenRect(index){
+  const svg=document.getElementById('treeSvg');
+  const orb=PHOTO_ORBS[index];
+  const rect=svg.getBoundingClientRect();
+  const scaleX=rect.width/520;
+  const scaleY=rect.height/520;
+  const r=orb.r*Math.min(scaleX,scaleY);
+  return {
+    left: rect.left + orb.cx*scaleX - r,
+    top: rect.top + orb.cy*scaleY - r,
+    size: r*2
+  };
+}
+
+function flyPhotoToLetter(src, fromRect, onDone){
+  const fly=document.createElement('img');
+  fly.src=src;
+  fly.className='photo-fly';
+  fly.style.left=fromRect.left+'px';
+  fly.style.top=fromRect.top+'px';
+  fly.style.width=fromRect.size+'px';
+  fly.style.height=fromRect.size+'px';
+  fly.onerror=()=>{fly.remove();if(onDone)onDone();};
+  document.body.appendChild(fly);
+
+  const targetW=Math.min(window.innerWidth-68,380);
+  const targetH=190;
+  const targetLeft=(window.innerWidth-targetW)/2;
+  const targetTop=Math.max(56,(window.innerHeight-targetH)/2 - 90);
+
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      fly.style.left=targetLeft+'px';
+      fly.style.top=targetTop+'px';
+      fly.style.width=targetW+'px';
+      fly.style.height=targetH+'px';
+      fly.style.borderRadius='10px';
+    });
+  });
+
+  setTimeout(()=>{
+    fly.style.opacity='0';
+    setTimeout(()=>{fly.remove();if(onDone)onDone();},240);
+  },740);
+}
+
+function openPhotoOrb(idx){
+  const orb=PHOTO_ORBS[idx];
+  const fromRect=getOrbScreenRect(idx);
+  playChime([523.25,659.25,783.99]);
+
+  const modal=document.getElementById('modal');
+  const envelope=document.getElementById('envelope');
+  const letter=document.getElementById('giftLetter');
+  const photo=document.getElementById('letterPhoto');
+
+  modal.classList.add('show');
+  envelope.style.display='none';
+  letter.classList.remove('show');
+  document.getElementById('caption').textContent='Descendo da bolinha da árvore para a carta... ✨';
+  document.getElementById('giftTitle').textContent=orb.title;
+  document.getElementById('giftText').textContent=orb.text;
+  const key='orb_'+idx;
+  if(!readTimes[key]){
+    readTimes[key]=formatTimeNow();
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readTimes));}catch(_){}
+  }
+  document.getElementById('giftReadAt').textContent=`Lido às ${readTimes[key]}`;
+  document.body.style.overflow='hidden';
+
+  flyPhotoToLetter(orb.src, fromRect, ()=>{
+    photo.src=orb.src;
+    photo.classList.add('show');
+    photo.onerror=()=>photo.classList.remove('show');
+    letter.classList.add('show');
+    document.getElementById('caption').textContent='Memória da árvore aberta 📷';
+  });
+}
+
 function openGift(n){
   currentGift=n;
-  document.getElementById('modal').classList.add('show');
-  document.getElementById('envelope').classList.remove('open');
-  document.getElementById('giftLetter').classList.remove('show');
+  const modal=document.getElementById('modal');
+  const envelope=document.getElementById('envelope');
+  const letter=document.getElementById('giftLetter');
+  const photo=document.getElementById('letterPhoto');
+
+  modal.classList.add('show');
+  envelope.style.display='';
+  envelope.classList.remove('open');
+  letter.classList.remove('show');
+  photo.classList.remove('show');
+  photo.removeAttribute('src');
   document.getElementById('caption').textContent='Seu presente está aqui. Toque no envelope roxo e dourado 💌';
   document.getElementById('giftTitle').textContent=gifts[n].title;
   document.getElementById('giftText').textContent=gifts[n].text;
@@ -673,13 +837,22 @@ function openEnvelope(){
   document.getElementById('giftReadAt').textContent=`Lido às ${readTimes[currentGift]}`;
   renderStamps();
 
+  const photo=document.getElementById('letterPhoto');
+  const src=gifts[currentGift].photo;
+  if(src){
+    photo.src=src;
+    photo.classList.add('show');
+    photo.onerror=()=>photo.classList.remove('show');
+  }
+
   setTimeout(()=>document.getElementById('giftLetter').classList.add('show'),550);
 }
 
 function closeGift(){
   document.getElementById('modal').classList.remove('show');
   document.body.style.overflow='';
-  if(Object.keys(readTimes).length===3) setTimeout(()=>showFinale(),260);
+  const openedGiftsCount=[0,1,2].filter(i=>!!readTimes[i]).length;
+  if(openedGiftsCount===3) setTimeout(()=>showFinale(),260);
 }
 
 function backdropClose(e){if(e.target.id==='modal')closeGift()}
