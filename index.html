@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -99,6 +98,11 @@ button{
 button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007}
 button.secondary{
   background:rgba(255,255,255,.12);color:#fff2c2;border-color:rgba(255,231,163,.55);
+}
+button.ghost-reset{
+  font:bold 11px Arial,sans-serif;letter-spacing:.8px;padding:7px 14px;
+  background:rgba(255,255,255,.08);color:#dce6f8;border-color:rgba(255,255,255,.28);
+  box-shadow:none;margin-top:10px;
 }
 .continue{margin-top:34px;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px #ffe6a01b,0 8px 24px #0005}}
@@ -338,7 +342,7 @@ button.secondary{
 
   <section id="christmas" class="reveal-section">
     <h2 class="section-title">Um Natal especial para você</h2>
-    <p class="section-sub">Toque nas bolinhas-foto da árvore para ver memórias — e abra os 3 presentes para liberar o final! ✨</p>
+    <p class="section-sub">Toque nas bolinhas-foto da árvore para ver memórias — e abra os 3 presentes, um de cada vez! ✨</p>
 
     <div class="tree-stage">
       <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada com bolinhas de fotos">
@@ -383,6 +387,9 @@ button.secondary{
           </radialGradient>
           <radialGradient id="ballRose" cx="35%" cy="30%" r="68%">
             <stop offset="0%" stop-color="#ffe0e5"/><stop offset="55%" stop-color="#e39ba6"/><stop offset="100%" stop-color="#8e4e59"/>
+          </radialGradient>
+          <radialGradient id="orbFallback" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#9c5cff"/><stop offset="100%" stop-color="#261047"/>
           </radialGradient>
 
           <clipPath id="orbClip0"><circle cx="192" cy="222" r="24"/></clipPath>
@@ -436,21 +443,21 @@ button.secondary{
         </g>
 
         <g class="photo-orb" id="orb0" role="button" tabindex="0" aria-label="Abrir memória 1 na árvore" onclick="openPhotoOrb(0)">
-          <circle cx="192" cy="222" r="24" fill="#3b1270"/>
+          <circle cx="192" cy="222" r="24" fill="url(#orbFallback)"/>
           <image id="orbImg0" href="./fotos/foto1.jpg" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
           <circle class="photo-orb-ring" cx="192" cy="222" r="24"/>
           <text class="photo-orb-badge" x="192" y="256">Foto 1</text>
         </g>
 
         <g class="photo-orb" id="orb1" role="button" tabindex="0" aria-label="Abrir memória 2 na árvore" onclick="openPhotoOrb(1)">
-          <circle cx="326" cy="226" r="24" fill="#3b1270"/>
+          <circle cx="326" cy="226" r="24" fill="url(#orbFallback)"/>
           <image id="orbImg1" href="./fotos/foto2.jpg" x="300" y="200" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip1)"/>
           <circle class="photo-orb-ring" cx="326" cy="226" r="24"/>
           <text class="photo-orb-badge" x="326" y="260">Foto 2</text>
         </g>
 
         <g class="photo-orb" id="orb2" role="button" tabindex="0" aria-label="Abrir memória 3 na árvore" onclick="openPhotoOrb(2)">
-          <circle cx="260" cy="332" r="26" fill="#3b1270"/>
+          <circle cx="260" cy="332" r="26" fill="url(#orbFallback)"/>
           <image id="orbImg2" href="./fotos/foto3.jpg" x="232" y="304" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip2)"/>
           <circle class="photo-orb-ring" cx="260" cy="332" r="26"/>
           <text class="photo-orb-badge" x="260" y="369">Foto 3</text>
@@ -539,6 +546,8 @@ button.secondary{
       </div>
     </div>
 
+    <button type="button" class="ghost-reset" onclick="resetProgress()">Resetar presentes</button>
+
     <div class="finish-wrap" id="finishWrap">
       <button onclick="showFinale()">VER O FINAL DE NATAL ✨</button>
     </div>
@@ -598,7 +607,7 @@ button.secondary{
 
 <script>
 const WA_PHONE = '5511961388989';
-const STORAGE_KEY = 'carla_natal_lidos_v1';
+const STORAGE_KEY = 'carla_natal_lidos_v2';
 
 const PHOTO_ORBS = [
   {
@@ -708,9 +717,22 @@ function renderStamps(){
     }
   }
   document.getElementById('giftsProgress').textContent=`${count} de 3 cartinhas abertas 💌`;
-  if(count===3) document.getElementById('finishWrap').classList.add('show');
+  const finishWrap=document.getElementById('finishWrap');
+  if(count===3) finishWrap.classList.add('show');
+  else finishWrap.classList.remove('show');
 }
 renderStamps();
+
+function resetProgress(){
+  readTimes={};
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('carla_natal_lidos_v1');
+  }catch(_){}
+  renderStamps();
+  const fin=document.getElementById('finale');
+  fin.classList.remove('visible','unlocked');
+}
 
 let currentGift=0,modalMode='gift',pendingFinaleAfterClose=false;
 let timerInterval=null,secondsElapsed=0,fireworksRunning=false,loveTimeout=null,heartsSent=0;
@@ -1005,3 +1027,4 @@ function startFireworks(){
 </script>
 </body>
 </html>
+
