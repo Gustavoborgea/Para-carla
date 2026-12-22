@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -306,7 +307,6 @@ button.secondary{
 .letter-card p{font-size:15px;margin:0 0 12px}
 .close{margin-top:18px}
 
-/* Foto que voa da bolinha da árvore até a carta */
 .photo-fly{
   position:fixed;z-index:35;pointer-events:none;border-radius:999px;object-fit:cover;
   border:3px solid #ffe7a3;box-shadow:0 0 28px rgba(255,231,163,.95),0 18px 40px rgba(0,0,0,.65);
@@ -338,7 +338,7 @@ button.secondary{
 
   <section id="christmas" class="reveal-section">
     <h2 class="section-title">Um Natal especial para você</h2>
-    <p class="section-sub">Toque nas bolinhas-foto da árvore para descer até a carta — e abra os 3 presentes! ✨</p>
+    <p class="section-sub">Toque nas bolinhas-foto da árvore para ver memórias — e abra os 3 presentes para liberar o final! ✨</p>
 
     <div class="tree-stage">
       <svg class="tree-svg" id="treeSvg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de Natal detalhada com bolinhas de fotos">
@@ -422,7 +422,6 @@ button.secondary{
           <circle cx="260" cy="61" r="7" fill="#fffbe0" opacity=".75"/>
         </g>
 
-        <!-- Bolas decorativas -->
         <g>
           <circle cx="225" cy="154" r="11.5" fill="url(#ballRed)"/><circle cx="221" cy="150" r="3.5" fill="#fff" opacity=".7"/>
           <circle cx="294" cy="156" r="11" fill="url(#ballGold)"/><circle cx="290" cy="152" r="3.2" fill="#fff" opacity=".75"/>
@@ -436,7 +435,6 @@ button.secondary{
           <circle cx="398" cy="384" r="14" fill="url(#ballBlue)"/><circle cx="393" cy="379" r="4" fill="#fff" opacity=".68"/>
         </g>
 
-        <!-- 3 Bolinhas-foto interativas -->
         <g class="photo-orb" id="orb0" role="button" tabindex="0" aria-label="Abrir memória 1 na árvore" onclick="openPhotoOrb(0)">
           <circle cx="192" cy="222" r="24" fill="#3b1270"/>
           <image id="orbImg0" href="./fotos/foto1.jpg" x="166" y="196" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#orbClip0)"/>
@@ -458,7 +456,6 @@ button.secondary{
           <text class="photo-orb-badge" x="260" y="369">Foto 3</text>
         </g>
 
-        <!-- Luzes pisca-pisca -->
         <g fill="#fff4be">
           <circle class="bulb" cx="245" cy="134" r="4.8"/><circle class="bulb b2" cx="278" cy="142" r="4.3"/>
           <circle class="bulb b3" cx="208" cy="176" r="5.2"/><circle class="bulb b4" cx="314" cy="174" r="5"/>
@@ -691,13 +688,16 @@ function formatTimeNow(){
   return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
 
+function getOpenedGiftsCount(){
+  return [0,1,2].filter(i=>!!readTimes[i]).length;
+}
+
 function renderStamps(){
-  let count=0;
+  const count=getOpenedGiftsCount();
   for(let i=0;i<3;i++){
     const btn=document.getElementById('giftBtn'+i);
     const stamp=document.getElementById('stamp'+i);
     if(readTimes[i]){
-      count++;
       btn.classList.add('opened');
       stamp.textContent=`Lido · ${readTimes[i]}`;
       stamp.classList.add('show');
@@ -712,7 +712,8 @@ function renderStamps(){
 }
 renderStamps();
 
-let currentGift=0,timerInterval=null,secondsElapsed=0,fireworksRunning=false,loveTimeout=null,heartsSent=0;
+let currentGift=0,modalMode='gift',pendingFinaleAfterClose=false;
+let timerInterval=null,secondsElapsed=0,fireworksRunning=false,loveTimeout=null,heartsSent=0;
 
 function goToTree(){
   const sec=document.getElementById('christmas');
@@ -772,6 +773,8 @@ function flyPhotoToLetter(src, fromRect, onDone){
 }
 
 function openPhotoOrb(idx){
+  modalMode='orb';
+  pendingFinaleAfterClose=false;
   const orb=PHOTO_ORBS[idx];
   const fromRect=getOrbScreenRect(idx);
   playChime([523.25,659.25,783.99]);
@@ -784,7 +787,7 @@ function openPhotoOrb(idx){
   modal.classList.add('show');
   envelope.style.display='none';
   letter.classList.remove('show');
-  document.getElementById('caption').textContent='Descendo da bolinha da árvore para a carta... ✨';
+  document.getElementById('caption').textContent='Descendo da bolinha da árvore para a memória... ✨';
   document.getElementById('giftTitle').textContent=orb.title;
   document.getElementById('giftText').textContent=orb.text;
   const key='orb_'+idx;
@@ -792,10 +795,11 @@ function openPhotoOrb(idx){
     readTimes[key]=formatTimeNow();
     try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readTimes));}catch(_){}
   }
-  document.getElementById('giftReadAt').textContent=`Lido às ${readTimes[key]}`;
+  document.getElementById('giftReadAt').textContent=`Memória vista às ${readTimes[key]}`;
   document.body.style.overflow='hidden';
 
   flyPhotoToLetter(orb.src, fromRect, ()=>{
+    if(modalMode!=='orb' || !modal.classList.contains('show')) return;
     photo.src=orb.src;
     photo.classList.add('show');
     photo.onerror=()=>photo.classList.remove('show');
@@ -805,7 +809,9 @@ function openPhotoOrb(idx){
 }
 
 function openGift(n){
+  modalMode='gift';
   currentGift=n;
+  pendingFinaleAfterClose=false;
   const modal=document.getElementById('modal');
   const envelope=document.getElementById('envelope');
   const letter=document.getElementById('giftLetter');
@@ -830,12 +836,17 @@ function openEnvelope(){
   playChime([523.25,659.25,783.99,1046.5]);
   burstConfetti();
 
-  if(!readTimes[currentGift]){
+  const wasAlreadyRead=!!readTimes[currentGift];
+  if(!wasAlreadyRead){
     readTimes[currentGift]=formatTimeNow();
     try{localStorage.setItem(STORAGE_KEY,JSON.stringify(readTimes));}catch(_){}
   }
   document.getElementById('giftReadAt').textContent=`Lido às ${readTimes[currentGift]}`;
   renderStamps();
+
+  if(!wasAlreadyRead && getOpenedGiftsCount()===3){
+    pendingFinaleAfterClose=true;
+  }
 
   const photo=document.getElementById('letterPhoto');
   const src=gifts[currentGift].photo;
@@ -851,14 +862,19 @@ function openEnvelope(){
 function closeGift(){
   document.getElementById('modal').classList.remove('show');
   document.body.style.overflow='';
-  const openedGiftsCount=[0,1,2].filter(i=>!!readTimes[i]).length;
-  if(openedGiftsCount===3) setTimeout(()=>showFinale(),260);
+  const shouldGoFinale = modalMode==='gift' && pendingFinaleAfterClose && getOpenedGiftsCount()===3;
+  pendingFinaleAfterClose=false;
+  if(shouldGoFinale) setTimeout(()=>showFinale(),260);
 }
 
 function backdropClose(e){if(e.target.id==='modal')closeGift()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
 
 function showFinale(){
+  if(getOpenedGiftsCount()<3){
+    reopenGifts();
+    return;
+  }
   const fin=document.getElementById('finale');
   const loveLine=document.getElementById('loveLine');
   fin.classList.add('unlocked');
